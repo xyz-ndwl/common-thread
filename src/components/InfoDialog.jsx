@@ -1,0 +1,62 @@
+import { PRODUCTS, peso } from "../data/products.js";
+import { FREE_SHIP, useShop } from "../context/ShopContext.jsx";
+import Modal from "./Modal.jsx";
+
+function SizeRows({ category, cols }) {
+  return PRODUCTS.filter((p) => p.category === category && Object.keys(p.sizes).length > 1).map((p) => (
+    <tr key={p.id}>
+      <th scope="row">{p.name}</th>
+      {Object.entries(p.sizes).map(([size, m]) => (
+        <td key={size}><b>{size}</b> {cols.map((c) => m[c]).join(" / ")}</td>
+      ))}
+    </tr>
+  ));
+}
+
+const INFO = {
+  shipping: {
+    title: "Shipping & Returns",
+    body: () => (
+      <>
+        <h3>Shipping</h3>
+        <p>Free nationwide shipping on orders over {peso(FREE_SHIP)}. Metro Manila orders arrive in 2–3 working days; provincial orders in 3–7 working days.</p>
+        <h3>Returns</h3>
+        <p>Failed the fit check in real life? Return unworn pieces with tags within 30 days for a refund or exchange.</p>
+      </>
+    ),
+  },
+  sizes: {
+    title: "Size Guide",
+    body: (close) => (
+      <>
+        <p>All measurements in cm. Run a <a href="#fit" onClick={close}>Fit Check</a> to see your best size.</p>
+        <h3>Tops <small>chest (pit to pit) / length</small></h3>
+        <div className="table-wrap"><table><tbody><SizeRows category="top" cols={["chest", "length"]} /></tbody></table></div>
+        <h3>Bottoms <small>waist / hip / outseam</small></h3>
+        <div className="table-wrap"><table><tbody><SizeRows category="bottom" cols={["waist", "hip", "length"]} /></tbody></table></div>
+        <p className="muted">Caps and bags are one size.</p>
+      </>
+    ),
+  },
+  faq: {
+    title: "FAQ",
+    body: () => (
+      <>
+        <details open><summary>How accurate is the Fit Check?</summary><p>It compares your height, weight and measurements with each garment's real size chart, so it's a strong guide to how a piece will sit. Fabric drape can still vary a little.</p></details>
+        <details><summary>Can I exchange a size?</summary><p>Yes. Exchanges are free within 30 days for unworn pieces with tags.</p></details>
+        <details><summary>What payment methods do you accept?</summary><p>Cards, e-wallets and cash on delivery.</p></details>
+        <details><summary>How do I care for my pieces?</summary><p>Wash cold inside out and hang dry to keep the shape and colour.</p></details>
+      </>
+    ),
+  },
+};
+
+export default function InfoDialog() {
+  const { infoKey, closeInfo } = useShop();
+  const info = INFO[infoKey];
+  return (
+    <Modal open={!!info} onClose={closeInfo} title={info?.title || ""}>
+      {info?.body(closeInfo)}
+    </Modal>
+  );
+}

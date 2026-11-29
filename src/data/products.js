@@ -1,4 +1,4 @@
-const PRODUCTS = [
+export const PRODUCTS = [
   {
     id: "olive-hoodie",
     name: "Heavyweight Hoodie",
@@ -78,9 +78,9 @@ const PRODUCTS = [
   },
 ];
 
-const NEW_IDS = ["olive-hoodie", "black-cargo", "cream-crewneck", "black-cap", "black-crossbody"];
+export const NEW_IDS = ["olive-hoodie", "black-cargo", "cream-crewneck", "black-cap", "black-crossbody"];
 
-const FIT_MODELS = [
+export const FIT_MODELS = [
   {
     id: "paolo", name: "Paolo", type: "masc",
     height: 172, weight: 60, chest: 88, waist: 74, hips: 90,
@@ -108,5 +108,18 @@ const FIT_MODELS = [
   },
 ];
 
-const peso = (n) => "₱" + n.toLocaleString("en-PH");
-const findProduct = (id) => PRODUCTS.find((p) => p.id === id);
+export const peso = (n) => "₱" + n.toLocaleString("en-PH");
+export const findProduct = (id) => PRODUCTS.find((p) => p.id === id);
+
+for (const p of PRODUCTS) {
+  if (p.cutout) {
+    p.isCutout = true;
+    p.cardSrc = p.thumbSrc = p.cutout;
+    p.fitSrc = p.fit ? p.cutout : null;
+  } else {
+    p.hasPhoto = !!p.photo;
+    p.cardSrc = p.photo || p.image;
+    p.thumbSrc = p.image;
+    p.fitSrc = null;
+  }
+}

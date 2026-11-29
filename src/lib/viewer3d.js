@@ -1,9 +1,6 @@
-const host = document.getElementById("viewer3d");
 const HEIGHT = 1.8;
 
-let ready = null;
-
-async function init() {
+export async function createViewer(host) {
   const THREE = await import("three");
   const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
   const { GLTFLoader } = await import("three/addons/loaders/GLTFLoader.js");
@@ -94,7 +91,7 @@ async function init() {
     host.dataset.loading = "true";
     try {
       const model = await load(url);
-      if (my !== token) return;
+      if (my !== token) return true;
       if (current) scene.remove(current);
 
       model.position.set(0, 0, 0);
@@ -117,11 +114,11 @@ async function init() {
       controls.autoRotate = true;
       fitCamera(false);
       delete host.dataset.loading;
+      return true;
     } catch (err) {
-      if (my !== token) return;
-      delete host.dataset.loading;
+      if (my === token) delete host.dataset.loading;
       console.warn(`Could not load 3D model: ${url}`, err);
-      window.dispatchEvent(new CustomEvent("fitform:viewer-error", { detail: { url } }));
+      return false;
     }
   }
 
@@ -138,42 +135,29 @@ async function init() {
     camera.updateProjectionMatrix();
     fitCamera(true);
   };
-  new ResizeObserver(resize).observe(host);
+  const ro = new ResizeObserver(resize);
+  ro.observe(host);
   resize();
 
   let onScreen = true;
-  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(host);
+  const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; });
+  io.observe(host);
+  let raf = 0;
   (function loop() {
-    requestAnimationFrame(loop);
+    raf = requestAnimationFrame(loop);
     if (!onScreen || host.hidden) return;
     controls.update();
     renderer.render(scene, camera);
   })();
 
-  return { show, reset };
-}
-
-function start() {
-  ready ??= init().catch((err) => {
-    console.error("Could not start the 3D viewer:", err);
-    host.dataset.error = "true";
-    throw err;
-  });
-  return ready;
-}
-
-async function onStage(detail) {
-  if (!detail?.url) return;
-  try {
-    const v = await start();
-    v.show(detail.url);
-  } catch {
-    window.dispatchEvent(new CustomEvent("fitform:viewer-error", { detail: { url: detail.url } }));
+  function dispose() {
+    cancelAnimationFrame(raf);
+    ro.disconnect();
+    io.disconnect();
+    controls.dispose();
+    renderer.dispose();
+    renderer.domElement.remove();
   }
-}
 
-if (host) {
-  window.addEventListener("fitform:stage", (e) => onStage(e.detail));
-  window.addEventListener("fitform:reset-view", () => ready?.then((v) => v.reset()));
-  onStage(window.fitformStage);
+  return { show, reset, dispose };
 }
