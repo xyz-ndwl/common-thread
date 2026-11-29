@@ -1,10 +1,13 @@
+import { useShop } from "../context/ShopContext.jsx";
+
 const CATEGORIES = [
-  { key: "tops", label: "Tops", note: "Hoodies, crews, tees", photo: "tops-raglan", focus: "50% 45%" },
-  { key: "bottoms", label: "Bottoms", note: "Cargos, denim, sweats", photo: "bottoms-carpenter", focus: "50% 55%" },
-  { key: "outerwear", label: "Outerwear", note: "Bombers, varsity, coach", photo: "varsity-detail", focus: "50% 40%" },
+  { key: "top", label: "Tops", note: "Hoodies, tees, jerseys", photo: "tops-raglan", focus: "50% 45%" },
+  { key: "bottom", label: "Bottoms", note: "Jeans, cargos, sweats", photo: "bottoms-carpenter", focus: "50% 55%" },
+  { key: "outerwear", label: "Outerwear", note: "Varsity jackets", photo: "varsity-detail", focus: "50% 40%" },
 ];
 
 export default function Categories() {
+  const { setShopTab } = useShop();
   return (
     <section className="section cat" id="shop">
       <div className="section-head">
@@ -15,7 +18,7 @@ export default function Categories() {
       </div>
       <div className="cat-grid">
         {CATEGORIES.map((c, i) => (
-          <a key={c.key} href="#new" className="cat-tile">
+          <a key={c.key} href="#products" className="cat-tile" onClick={() => setShopTab(c.key)}>
             <img src={`assets/photos/models/${c.photo}.webp`} alt="" loading="lazy" style={{ objectPosition: c.focus }} />
             <span className="cat-num">0{i + 1}</span>
             <span className="cat-text">

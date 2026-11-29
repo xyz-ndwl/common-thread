@@ -12,7 +12,7 @@ import Toast from "./components/Toast.jsx";
 
 import Hero from "./sections/Hero.jsx";
 import Categories from "./sections/Categories.jsx";
-import NewArrivals from "./sections/NewArrivals.jsx";
+import Shop from "./sections/Shop.jsx";
 import SizeFinder from "./sections/fit/SizeFinder.jsx";
 import Lookbook from "./sections/Lookbook.jsx";
 import Why from "./sections/Why.jsx";
@@ -73,7 +73,7 @@ export default function App() {
       <main id="top">
         <Hero />
         <Categories />
-        <NewArrivals />
+        <Shop />
         <SizeFinder />
         <Lookbook />
         <Why />

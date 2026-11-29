@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { BASE_MODELS } from "../../data/products.js";
+import { BASE_MODELS, photoFor } from "../../data/products.js";
 import { useFit } from "../../context/FitContext.jsx";
 import Viewer3D from "./Viewer3D.jsx";
 
 const glbFor = (m, type) => (!m ? null : typeof m === "string" ? m : m[type] || null);
 
 export default function Stage() {
-  const { product, body, size, result, failed3d, markFailed3d } = useFit();
+  const { product, colorName, body, size, result, failed3d, markFailed3d } = useFit();
   const [resetKey, setResetKey] = useState(0);
 
   const glb = product ? glbFor(product.model3d, body.type) : glbFor(BASE_MODELS, body.type);
@@ -17,7 +17,7 @@ export default function Stage() {
       <div className="stage-3d">
         <Viewer3D url={url} resetKey={resetKey} onError={markFailed3d} />
         <figure className="stage-photo" hidden={!product || !!url}>
-          {product && <img src={product.cardSrc} alt={`${product.name}, ${product.color}`} />}
+          {product && <img src={photoFor(product, colorName)} alt={`${product.name}, ${colorName}`} />}
         </figure>
         <div className="stage-empty" hidden={!!product || !!url}>
           <b>Pick a piece</b>

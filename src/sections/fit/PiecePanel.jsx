@@ -3,7 +3,7 @@ import { useFit } from "../../context/FitContext.jsx";
 import { useShop } from "../../context/ShopContext.jsx";
 
 export default function PiecePanel() {
-  const { product, sizes, oneSize, rec, size, result, measures, select, chooseSize } = useFit();
+  const { product, colorName, sizes, oneSize, rec, size, result, measures, select, chooseSize } = useFit();
   const { addToBag } = useShop();
 
   return (
@@ -29,7 +29,7 @@ export default function PiecePanel() {
       ) : (
       <div className="size-result" aria-live="polite">
         <div className="sr-head">
-          <span className="sr-name">{product.name}<small>{product.color} · {peso(product.price)}</small></span>
+          <span className="sr-name">{product.name}<small>{colorName} · {peso(product.price)}</small></span>
           <span className="sr-size"><small>{size && size === rec && !oneSize ? "Suggested" : "Size"}</small><b>{size || "?"}</b></span>
         </div>
 
@@ -68,7 +68,7 @@ export default function PiecePanel() {
         className="btn btn-solid btn-block"
         id="addOutfit"
         disabled={!product || !size}
-        onClick={() => addToBag([{ id: product.id, size }], `${product.name} (${size}) added to bag`)}
+        onClick={() => addToBag([{ id: product.id, size, color: colorName }], `${product.name}, ${colorName} (${size}) added to bag`)}
       >
         {size ? `Add to bag · ${size}` : "Add to bag"}
       </button>

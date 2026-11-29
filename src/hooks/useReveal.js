@@ -3,7 +3,7 @@ import { useEffect } from "react";
 const GROUPS = [
   [".section-head", 0],
   [".cat-tile", 110],
-  ["#newGrid .card", 90],
+  ["#shopGrid .card", 90],
   [".lb-strip", 0],
   [".fit-panel, .fit-stage", 120],
   [".why-statement, .why-grid li", 90],

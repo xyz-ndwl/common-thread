@@ -19,9 +19,7 @@ function easeLabel(ease) {
 
 export function easeFor(p, size, b) {
   const s = p.sizes[size];
-  if (p.category === "top") return s.chest * 2 - b.chest;
-  if (p.category === "bottom") return s.hip - b.hips;
-  return 0;
+  return p.category === "bottom" ? s.hip - b.hips : s.chest * 2 - b.chest;
 }
 
 export function recommend(p, b) {
@@ -41,7 +39,7 @@ export function verdict(p, size, b) {
   const v = easeLabel(ease);
   const s = p.sizes[size];
   let note;
-  if (p.category === "top") {
+  if (p.category !== "bottom") {
     note = `${Math.round(ease)} cm of room at the chest.`;
     if (v.key === "tight") note = "Snug at the chest. Try one size up.";
   } else {
@@ -49,7 +47,8 @@ export function verdict(p, size, b) {
     if (s.waist + 6 < b.waist) { v.key = "tight"; v.label = "Tight"; note = "Snug at the waist. Try one size up."; }
     else if (v.key === "tight") note = "Snug at the hips. Try one size up.";
     const floor = b.height * 0.59 - s.length;
-    if (floor < -3) note += " Runs long, hem will stack at the floor.";
+    if (p.shorts) note += " Hits just below the knee.";
+    else if (floor < -3) note += " Runs long, hem will stack at the floor.";
     else if (floor > 9) note += " Sits cropped above the ankle.";
   }
   const sizes = Object.keys(p.sizes);

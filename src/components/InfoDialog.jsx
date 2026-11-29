@@ -34,6 +34,8 @@ const INFO = {
         <div className="table-wrap"><table><tbody><SizeRows category="top" cols={["chest", "length"]} /></tbody></table></div>
         <h3>Bottoms <small>waist / hip / outseam</small></h3>
         <div className="table-wrap"><table><tbody><SizeRows category="bottom" cols={["waist", "hip", "length"]} /></tbody></table></div>
+        <h3>Outerwear <small>chest (pit to pit) / length</small></h3>
+        <div className="table-wrap"><table><tbody><SizeRows category="outerwear" cols={["chest", "length"]} /></tbody></table></div>
       </>
     ),
   },

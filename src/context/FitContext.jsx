@@ -14,7 +14,7 @@ export const FIELDS = [
 export const DEFAULT_BODY = { type: "masc", height: null, weight: null, bust: null };
 
 function initialState() {
-  const state = { body: { ...DEFAULT_BODY }, selected: null, manualSize: {}, failed3d: [] };
+  const state = { body: { ...DEFAULT_BODY }, selected: null, color: null, manualSize: {}, failed3d: [] };
   const saved = read(FIT_KEY, null);
   if (saved?.body) {
     const { height, weight, bust } = saved.body;
@@ -31,7 +31,7 @@ function reducer(state, action) {
     case "clear":
       return { ...state, body: { ...DEFAULT_BODY, type: state.body.type }, manualSize: {} };
     case "select":
-      return { ...state, selected: action.id };
+      return { ...state, selected: action.id, color: action.color || null };
     case "size":
       return { ...state, manualSize: { ...state.manualSize, [action.id]: action.size } };
     case "failed3d":
@@ -64,6 +64,7 @@ export function FitProvider({ children }) {
   const value = useMemo(() => {
     const measures = measuresFor(state.body);
     const product = state.selected ? findProduct(state.selected) : null;
+    const colorName = product ? state.color || product.color : null;
     const sizes = product ? Object.keys(product.sizes) : [];
     const oneSize = sizes.length === 1;
     const rec = !product ? null : oneSize ? sizes[0] : measures && product.idealEase ? recommend(product, measures) : null;
@@ -77,10 +78,10 @@ export function FitProvider({ children }) {
     };
 
     return {
-      ...state, measures, product, sizes, oneSize, rec, size, result, sizeFor,
+      ...state, measures, product, colorName, sizes, oneSize, rec, size, result, sizeFor,
       setBody: (key, value) => dispatch({ type: "body", key, value }),
       clearBody: () => dispatch({ type: "clear" }),
-      select: (id) => dispatch({ type: "select", id }),
+      select: (id, color) => dispatch({ type: "select", id, color }),
       chooseSize: (id, size) => dispatch({ type: "size", id, size }),
       markFailed3d: (url) => dispatch({ type: "failed3d", url }),
     };

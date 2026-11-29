@@ -23,6 +23,7 @@ export function ShopProvider({ children }) {
   const pending = useRef(null);
   const [infoKey, setInfoKey] = useState(null);
   const [search, setSearch] = useState({ open: false, showAll: false });
+  const [shopTab, setShopTab] = useState("all");
   const [toastState, setToastState] = useState({ message: "", on: false, id: 0 });
   const toastTimer = useRef(0);
 
@@ -69,8 +70,8 @@ export function ShopProvider({ children }) {
   }, [applyUser, toast]);
 
   const value = useMemo(() => ({
-    user, bag, bagOpen, auth, infoKey, search, toastState,
-    toast,
+    user, bag, bagOpen, auth, infoKey, search, toastState, shopTab,
+    toast, setShopTab,
     setBagOpen,
     openBag: () => requireAuth("Log in to see your bag.", () => setBagOpen(true)),
     addToBag: (entries, message) =>
@@ -102,7 +103,7 @@ export function ShopProvider({ children }) {
     closeInfo: () => setInfoKey(null),
     openSearch: (showAll = false) => setSearch({ open: true, showAll }),
     closeSearch: () => setSearch({ open: false, showAll: false }),
-  }), [user, bag, bagOpen, auth, infoKey, search, toastState, toast, requireAuth, updateBag, openAuth, closeAuth, finishAuth, applyUser]);
+  }), [user, bag, bagOpen, auth, infoKey, search, toastState, shopTab, toast, requireAuth, updateBag, openAuth, closeAuth, finishAuth, applyUser]);
 
   return <ShopContext.Provider value={value}>{children}</ShopContext.Provider>;
 }

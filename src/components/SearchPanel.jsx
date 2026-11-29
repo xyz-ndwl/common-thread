@@ -4,7 +4,7 @@ import { useShop } from "../context/ShopContext.jsx";
 import { SearchIcon } from "./Icons.jsx";
 
 function showProduct(id) {
-  const el = document.querySelector(`#newGrid [data-id="${id}"]`);
+  const el = document.querySelector(`#shopGrid [data-id="${id}"]`);
   if (!el) return;
   el.scrollIntoView({ behavior: "smooth", block: "center" });
   el.classList.remove("is-flash");
@@ -13,7 +13,7 @@ function showProduct(id) {
 }
 
 export default function SearchPanel() {
-  const { search, closeSearch } = useShop();
+  const { search, closeSearch, setShopTab } = useShop();
   const [query, setQuery] = useState("");
   const input = useRef(null);
 
@@ -24,7 +24,7 @@ export default function SearchPanel() {
   }, [search.open]);
 
   const q = query.trim().toLowerCase();
-  const hits = PRODUCTS.filter((p) => [p.name, p.color, p.category, ...(p.features || [])].join(" ").toLowerCase().includes(q));
+  const hits = PRODUCTS.filter((p) => [p.name, p.category, ...p.colors.map((c) => c.name), ...(p.features || [])].join(" ").toLowerCase().includes(q));
 
   return (
     <div className="search-panel" id="searchPanel" hidden={!search.open}>
@@ -34,7 +34,7 @@ export default function SearchPanel() {
           <input
             ref={input}
             type="search"
-            placeholder="Search hoodies, cargo, caps…"
+            placeholder="Search hoodies, jeans, jerseys…"
             aria-label="Search products"
             autoComplete="off"
             value={query}
@@ -45,13 +45,13 @@ export default function SearchPanel() {
       </div>
       <ul className="search-results">
         {!q && !search.showAll ? (
-          <li className="search-hint">Try “hoodie”, “cargo” or “black”.</li>
+          <li className="search-hint">Try “hoodie”, “jeans” or “burgundy”.</li>
         ) : hits.length ? (
           hits.map((p) => (
             <li key={p.id}>
-              <button type="button" className="search-hit" onClick={() => { closeSearch(); showProduct(p.id); }}>
-                <span className="bag-thumb"><img className={p.isCutout ? "is-cutout" : "is-photo"} src={p.cardSrc} alt="" /></span>
-                <span><b>{p.name}</b><small>{p.color}</small></span>
+              <button type="button" className="search-hit" onClick={() => { closeSearch(); setShopTab("all"); requestAnimationFrame(() => showProduct(p.id)); }}>
+                <span className="bag-thumb"><img className="is-photo" src={p.cardSrc} alt="" /></span>
+                <span><b>{p.name}</b><small>{p.colors.map((c) => c.name).join(" · ")}</small></span>
                 <span className="price">{peso(p.price)}</span>
               </button>
             </li>
