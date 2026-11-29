@@ -33,13 +33,11 @@ export default function Why() {
         </div>
       </div>
       <div className="why-split">
-        <figure className="why-photo">
-          <img src="assets/photos/models/look-3.webp" alt="Model wearing a cream hoodie and a black crossbody bag" loading="lazy" />
-          <figcaption>
-            <span>Built for the body you have</span>
-            <b>Real fit. Real people.</b>
-          </figcaption>
-        </figure>
+        <div className="why-statement">
+          <span>Built for the body you have</span>
+          <b>Real fit.<br />Real people.</b>
+          <span className="barcode" aria-hidden="true" />
+        </div>
         <ul className="why-grid">
           {POINTS.map((pt) => (
             <li key={pt.title}>

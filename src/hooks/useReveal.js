@@ -3,9 +3,9 @@ import { useEffect } from "react";
 const GROUPS = [
   [".section-head", 0],
   ["#newGrid .card", 90],
-  [".gallery-grid .look", 90],
+  [".lb-strip", 0],
   [".fit-panel, .fit-stage", 120],
-  [".why-photo, .why-grid li", 90],
+  [".why-statement, .why-grid li", 90],
   [".cta > *", 90],
   [".contact-info, .contact-card", 120],
   [".footer-brand, .footer-col", 80],

@@ -4,21 +4,23 @@ const LOOKS = [1, 2, 3, 4];
 
 export default function Lookbook() {
   return (
-    <section className="section" id="lookbook">
-      <div className="section-head">
-        <div className="sec-title">
-          <p className="sec-eyebrow">Styled by Common Thread</p>
-          <h2>Lookbook</h2>
-        </div>
-        <a href="#new" className="view-all">Shop the look <span aria-hidden="true">→</span></a>
+    <section className="lb" id="lookbook">
+      <div className="lb-head">
+        <span>Styled by {BRAND.name}</span>
+        <a href="#new">Shop the look →</a>
       </div>
-      <div className="gallery-grid">
+      <div className="lb-strip">
         {LOOKS.map((n) => (
-          <figure key={n} className="slot look">
-            <img src={`assets/photos/models/look-${n}.webp`} alt={`${BRAND.name} Look ${n}`} loading="lazy" />
+          <figure key={n} className="lb-panel">
+            <img src={`assets/photos/models/look-${n}.webp`} alt={`${BRAND.name} look ${n}`} loading="lazy" />
           </figure>
         ))}
+        <h2 className="lb-word">Lookbook</h2>
       </div>
+      <p className="lb-foot">
+        <span>Drop 01 · {LOOKS.length} looks</span>
+        <span>{BRAND.tagline}</span>
+      </p>
     </section>
   );
 }
