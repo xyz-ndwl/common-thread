@@ -13,7 +13,7 @@ export default function PiecePanel() {
 
       <div className="pick-row" id="picker">
         {PRODUCTS.map((p) => {
-          const on = p.id === product.id;
+          const on = p.id === product?.id;
           return (
             <button key={p.id} type="button" className={`pick${on ? " is-on" : ""}`} aria-pressed={on} title={`${p.name}, ${p.color}`} onClick={() => select(p.id)}>
               <img src={p.thumbSrc} alt={`${p.name}, ${p.color}`} />
@@ -22,6 +22,11 @@ export default function PiecePanel() {
         })}
       </div>
 
+      {!product ? (
+        <div className="size-result" aria-live="polite">
+          <p className="worn-note">Pick a piece above to see it in 3D and get your size.</p>
+        </div>
+      ) : (
       <div className="size-result" aria-live="polite">
         <div className="sr-head">
           <span className="sr-name">{product.name}<small>{product.color} · {peso(product.price)}</small></span>
@@ -56,12 +61,13 @@ export default function PiecePanel() {
           </>
         )}
       </div>
+      )}
 
       <button
         type="button"
         className="btn btn-solid btn-block"
         id="addOutfit"
-        disabled={!size}
+        disabled={!product || !size}
         onClick={() => addToBag([{ id: product.id, size }], `${product.name} (${size}) added to bag`)}
       >
         {size ? `Add to bag · ${size}` : "Add to bag"}

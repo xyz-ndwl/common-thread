@@ -1,31 +1,39 @@
 import { useState } from "react";
+import { BASE_MODELS } from "../../data/products.js";
 import { useFit } from "../../context/FitContext.jsx";
 import Viewer3D from "./Viewer3D.jsx";
+
+const glbFor = (m, type) => (!m ? null : typeof m === "string" ? m : m[type] || null);
 
 export default function Stage() {
   const { product, body, size, result, failed3d, markFailed3d } = useFit();
   const [resetKey, setResetKey] = useState(0);
 
-  const m = product.model3d;
-  const glb = m ? (typeof m === "string" ? m : m[body.type] || m.fem || m.masc) : null;
+  const glb = product ? glbFor(product.model3d, body.type) : glbFor(BASE_MODELS, body.type);
   const url = glb && !failed3d.includes(glb) ? glb : null;
 
   return (
     <div className="fit-stage">
       <div className="stage-3d">
         <Viewer3D url={url} resetKey={resetKey} onError={markFailed3d} />
-        <figure className="stage-photo" hidden={!!url}>
-          <img src={product.cardSrc} alt={`${product.name}, ${product.color}`} />
+        <figure className="stage-photo" hidden={!product || !!url}>
+          {product && <img src={product.cardSrc} alt={`${product.name}, ${product.color}`} />}
         </figure>
+        <div className="stage-empty" hidden={!!product || !!url}>
+          <b>Pick a piece</b>
+          <span>See it in 3D and get your size.</span>
+        </div>
         <div className="stage-info">
           <div className="si-text">
-            <span className="si-kind">{url ? "3D · drag to rotate" : "Photo · 3D coming soon"}</span>
-            <b>{product.name}</b>
+            <span className="si-kind">{url ? "3D · drag to rotate" : product ? "Photo · 3D coming soon" : "3D"}</span>
+            <b>{product ? product.name : "Pick a piece to try it on"}</b>
           </div>
-          <div className="si-size">
-            {result && <span className={`badge badge-${result.key}`}>{result.label}</span>}
-            <span className="si-yours"><small>Your size</small><b>{size || "—"}</b></span>
-          </div>
+          {product && (
+            <div className="si-size">
+              {result && <span className={`badge badge-${result.key}`}>{result.label}</span>}
+              <span className="si-yours"><small>Your size</small><b>{size || "—"}</b></span>
+            </div>
+          )}
           {url && <button type="button" className="si-reset" onClick={() => setResetKey((k) => k + 1)}>Reset view</button>}
         </div>
       </div>

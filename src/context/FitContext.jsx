@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useReducer } from "react";
-import { PRODUCTS, findProduct } from "../data/products.js";
+import { findProduct } from "../data/products.js";
 import { estimate, recommend, verdict } from "../lib/fit.js";
 import { read, write } from "../lib/storage.js";
 
@@ -11,13 +11,15 @@ export const FIELDS = [
   { key: "bust", label: "Bust / chest", unit: "cm", min: 65, max: 160, optional: true },
 ];
 
-export const DEFAULT_BODY = { type: "fem", height: null, weight: null, bust: null };
+export const DEFAULT_BODY = { type: "masc", height: null, weight: null, bust: null };
 
 function initialState() {
-  const state = { body: { ...DEFAULT_BODY }, selected: PRODUCTS[0].id, manualSize: {}, failed3d: [] };
+  const state = { body: { ...DEFAULT_BODY }, selected: null, manualSize: {}, failed3d: [] };
   const saved = read(FIT_KEY, null);
-  if (saved?.body) state.body = { ...state.body, ...saved.body };
-  if (saved?.selected && findProduct(saved.selected)) state.selected = saved.selected;
+  if (saved?.body) {
+    const { height, weight, bust } = saved.body;
+    state.body = { ...state.body, height: height ?? null, weight: weight ?? null, bust: bust ?? null };
+  }
   if (saved?.manualSize) state.manualSize = saved.manualSize;
   return state;
 }
@@ -61,11 +63,11 @@ export function FitProvider({ children }) {
 
   const value = useMemo(() => {
     const measures = measuresFor(state.body);
-    const product = findProduct(state.selected);
-    const sizes = Object.keys(product.sizes);
+    const product = state.selected ? findProduct(state.selected) : null;
+    const sizes = product ? Object.keys(product.sizes) : [];
     const oneSize = sizes.length === 1;
-    const rec = oneSize ? sizes[0] : measures && product.idealEase ? recommend(product, measures) : null;
-    const size = state.manualSize[product.id] || rec;
+    const rec = !product ? null : oneSize ? sizes[0] : measures && product.idealEase ? recommend(product, measures) : null;
+    const size = product ? state.manualSize[product.id] || rec : null;
     const result = size && measures && !oneSize ? verdict(product, size, measures) : null;
 
     const sizeFor = (p) => {

@@ -7,6 +7,7 @@ export const PRODUCTS = [
     color: "Olive",
     swatches: ["#4f5141", "#141414", "#e9e4d9"],
     cutout: "assets/photos/fit/olive-hoodie.webp",
+    model3d: { fem: "assets/models/clothes/olive-hoodie-women.glb", masc: "assets/models/clothes/olive-hoodie-men.glb" },
     features: ["400 gsm fleece", "Double-layer hood", "Kangaroo pocket"],
     idealEase: 30,
     sizes: {
@@ -24,6 +25,7 @@ export const PRODUCTS = [
     color: "Black",
     swatches: ["#141414", "#d8d2c4"],
     cutout: "assets/photos/fit/black-cargo.webp",
+    model3d: { fem: "assets/models/clothes/black-cargo-women.glb", masc: "assets/models/clothes/black-cargo-men.glb" },
     features: ["Side cargo pockets", "Wide leg", "Cotton twill"],
     idealEase: 14,
     sizes: {
@@ -41,6 +43,7 @@ export const PRODUCTS = [
     color: "Cream",
     swatches: ["#ebe6dc", "#2b2b2b"],
     cutout: "assets/photos/fit/cream-crewneck.webp",
+    model3d: { fem: "assets/models/clothes/cream-crewneck-women.glb", masc: "assets/models/clothes/cream-crewneck-men.glb" },
     features: ["Brushed fleece", "Ribbed cuffs", "Relaxed fit"],
     idealEase: 26,
     sizes: {
@@ -53,6 +56,11 @@ export const PRODUCTS = [
 ];
 
 export const NEW_IDS = ["olive-hoodie", "black-cargo", "cream-crewneck"];
+
+export const BASE_MODELS = {
+  fem: "assets/models/clothes/base-women.glb",
+  masc: "assets/models/clothes/base-men.glb",
+};
 
 export const peso = (n) => "₱" + n.toLocaleString("en-PH");
 export const findProduct = (id) => PRODUCTS.find((p) => p.id === id);
