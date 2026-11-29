@@ -1229,10 +1229,22 @@ html { scroll-padding-top: 72px; }
   .shop-grid .chip-btn { font-size: 9.5px; letter-spacing: 0.04em; white-space: nowrap; padding: 0 4px; }
 }
 
-.shop-grid .card-media { background: var(--photo-bg, #ecedf1); transition: background-color 0.3s; }
+.shop-grid { grid-template-columns: repeat(5, 1fr); gap: 26px 14px; }
+.shop-grid .card-media { background: #efeef4; aspect-ratio: 1 / 1; margin-bottom: 10px; }
 .shop-grid .card-media::after { display: none; }
-.shop-grid .card-media img.is-photo { transform: scale(0.84); transform-origin: 50% 46%; }
-.shop-grid .card:hover .card-media img.is-photo { transform: scale(0.9); }
+.shop-grid .card-media img.is-photo { width: 100%; height: 100%; object-fit: contain; transform: scale(0.86); }
+.shop-grid .card:hover .card-media img.is-photo { transform: scale(0.92); }
+.shop-grid .card h3 { margin-top: 0; font-size: 11.5px; }
+.shop-grid .card-actions { left: 8px; right: 8px; bottom: 8px; }
+.shop-grid .chip-btn { height: 34px; font-size: 10px; letter-spacing: 0.06em; }
+@media (max-width: 1200px) { .shop-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 1000px) { .shop-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 760px) {
-  .shop-grid .card-media img.is-photo { transform: scale(0.9); }
+  .shop-grid { grid-template-columns: repeat(2, 1fr); }
+  .shop-grid .card-media { aspect-ratio: auto; padding-top: 0; }
+  .shop-grid .card-media img.is-photo { height: 150px; transform: scale(0.92); margin-top: 6px; }
+  .shop-grid .card:hover .card-media img.is-photo { transform: scale(0.92); }
+  .shop-grid .chip-btn { height: 32px; font-size: 9px; letter-spacing: 0.03em; }
+  .shop-grid > :last-child:nth-child(odd) { width: calc(50% - 6px); }
 }
+.shop-grid > .card { min-width: 0; }

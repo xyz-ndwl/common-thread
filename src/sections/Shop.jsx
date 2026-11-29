@@ -4,18 +4,6 @@ import { useFit } from "../context/FitContext.jsx";
 import { useShop } from "../context/ShopContext.jsx";
 import { BRAND } from "../brand.js";
 
-function matchPhotoBg(e) {
-  const img = e.currentTarget;
-  try {
-    const c = document.createElement("canvas");
-    c.width = c.height = 1;
-    const ctx = c.getContext("2d");
-    ctx.drawImage(img, 4, 4, 1, 1, 0, 0, 1, 1);
-    const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
-    img.parentElement.style.setProperty("--photo-bg", `rgb(${r}, ${g}, ${b})`);
-  } catch {  }
-}
-
 function ProductCard({ p }) {
   const { select, sizeFor } = useFit();
   const { addToBag, toast } = useShop();
@@ -40,7 +28,7 @@ function ProductCard({ p }) {
     <article className="card" data-id={p.id}>
       <div className="card-media">
         {p.isNew && <span className="card-badge">New</span>}
-        <img className="is-photo" src={color.photo} alt={`${p.name}, ${color.name}`} loading="lazy" onLoad={matchPhotoBg} />
+        <img className="is-photo" src={color.photo} alt={`${p.name}, ${color.name}`} loading="lazy" />
         <div className="card-actions">
           <button type="button" className="chip-btn" onClick={view}>{p.model3d ? "View in 3D" : "Get my size"}</button>
           <button type="button" className="chip-btn chip-dark" onClick={add}>Add to bag</button>
