@@ -32,7 +32,7 @@ export default function Hero() {
         <p className="sh-rule" aria-hidden="true"><span /><i>////////</i></p>
         <p className="sh-lede">
           <b>{BRAND.tagline}</b>
-          Everyday streetwear in real sizes. See every piece in 3D, then find your size before you check out.
+          <span className="sh-lede-more">Everyday streetwear in real sizes. See every piece in 3D, then find your size before you check out.</span>
         </p>
 
         <ul className="sh-features">

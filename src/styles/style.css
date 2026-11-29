@@ -1162,3 +1162,37 @@ html { scroll-padding-top: 72px; }
   .cat-tile { min-height: 140px; }
   .cat-text b { font-size: 40px; }
 }
+.cat { scroll-margin-top: -72px; }
+@media (max-width: 760px) { .cat { scroll-margin-top: -64px; } }
+
+@media (max-width: 900px) {
+  .sh { display: block; position: relative; height: 100vh; height: 100svh; min-height: 560px; padding: 0; }
+  .sh-bg { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; margin: 0; object-position: 70% 50%; }
+  .sh::before {
+    display: block; content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0) 34%, rgba(10, 10, 10, 0.5) 58%, rgba(10, 10, 10, 0.86) 100%);
+  }
+  .sh-copy { position: absolute; left: var(--pad); right: var(--pad); bottom: max(28px, env(safe-area-inset-bottom)); z-index: 2; padding: 0; color: #fff; }
+  .sh-eyebrow { color: #fff; margin-bottom: 12px; }
+  .sh-eyebrow::before { background: #fff; }
+  .sh h1 { color: #fff; font-size: clamp(64px, 22vw, 128px); }
+  .sh-grey { color: rgba(255, 255, 255, 0.72); }
+  .sh-lede { margin-top: 14px; color: rgba(255, 255, 255, 0.85); }
+  .sh-lede b { color: #fff; margin: 0; }
+  .sh-lede-more, .sh-rule, .sh-features, .sh-code-tag, .sh-side { display: none; }
+  .sh-cta { margin-top: 20px; gap: 20px; }
+  .sh-btn { background: #fff; color: var(--ink); height: 52px; }
+  .sh-btn:hover { background: #e4e4e2; }
+  .sh-link { color: #fff; }
+  .sh-link:hover { color: rgba(255, 255, 255, 0.7); }
+}
+
+@media (max-width: 1024px) {
+  .menu-btn { display: grid; }
+  .site-header .nav {
+    position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0;
+    padding: 8px var(--pad) 16px; background: var(--paper); border-bottom: 1px solid var(--line); display: none;
+  }
+  .site-header .nav.is-open { display: flex; }
+  .site-header .nav a { padding: 14px 0; font-size: 13px; }
+}
