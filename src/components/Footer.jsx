@@ -13,13 +13,13 @@ export default function Footer() {
     <footer className="footer" id="footer">
       <div className="footer-brand">
         <Logo />
-        <p>{BRAND.name} is a streetwear label built on functional design, neutral tones and clothes that pass the fit check on the body you actually have.</p>
+        <p>{BRAND.name} makes everyday basics in real sizes: simple, well-made pieces everyone has in common, sized for the body you actually have.</p>
       </div>
       <div className="footer-col">
         <h4>Shop</h4>
         <a href="#new">New Arrivals</a>
         <a href="#lookbook">Lookbook</a>
-        <a href="#fit">Fit Check</a>
+        <a href="#fit">Size Finder</a>
       </div>
       <div className="footer-col">
         <h4>Customer Care</h4>

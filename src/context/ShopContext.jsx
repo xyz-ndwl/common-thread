@@ -5,7 +5,7 @@ import { read, write } from "../lib/storage.js";
 
 export const FREE_SHIP = 2500;
 
-const bagKey = (email) => `fitcheck-bag:${email}`;
+const bagKey = (email) => `commonthread-bag:${email}`;
 function loadBag(user) {
   if (!user) return [];
   const saved = read(bagKey(user.email), []);

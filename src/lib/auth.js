@@ -1,7 +1,7 @@
 import { read, write } from "./storage.js";
 
-const USERS_KEY = "fitcheck-users";
-const SESSION_KEY = "fitcheck-session";
+const USERS_KEY = "commonthread-users";
+const SESSION_KEY = "commonthread-session";
 
 const users = () => read(USERS_KEY, {});
 const normEmail = (e) => String(e || "").trim().toLowerCase();

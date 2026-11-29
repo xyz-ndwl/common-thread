@@ -1,12 +1,18 @@
 import { BRAND } from "../brand.js";
 
+export function LogoMark({ className = "logo-mark" }) {
+  return (
+    <svg className={className} viewBox="0 0 32 32" aria-hidden="true" style={{ fill: "none" }}>
+      <circle cx="16" cy="16" r="12.5" stroke="currentColor" strokeWidth="2.6" />
+      <path d="M5.5 19.5c4-7.5 8 4.5 12-2.5s6.5-6 9.5-4" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export default function Logo() {
   return (
     <a href="#top" className="logo" aria-label={`${BRAND.name} home`}>
-      <svg className="logo-mark" viewBox="94 36 102 98" aria-hidden="true">
-        <path d="M150 40 L193 40 L169 62 L136 62 Q129 63 127 74 L110 74 Q113 50 150 40 Z" />
-        <path d="M106 82 L166 82 L157 95 L129 95 L118 130 L99 130 L109 96 Q101 95 99 94 Z" />
-      </svg>
+      <LogoMark />
       <span>{BRAND.name}</span>
     </a>
   );

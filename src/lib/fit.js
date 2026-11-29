@@ -25,7 +25,6 @@ export function easeFor(p, size, b) {
 }
 
 export function recommend(p, b) {
-  if (p.category === "head") return Object.keys(p.sizes)[0];
   let best = null, bestScore = Infinity;
   for (const size of Object.keys(p.sizes)) {
     const ease = easeFor(p, size, b);
@@ -38,7 +37,6 @@ export function recommend(p, b) {
 }
 
 export function verdict(p, size, b) {
-  if (p.category === "head") return { key: "regular", label: "Adjustable", note: "Fits all, strap adjusts at the back." };
   const ease = easeFor(p, size, b);
   const v = easeLabel(ease);
   const s = p.sizes[size];
@@ -54,5 +52,7 @@ export function verdict(p, size, b) {
     if (floor < -3) note += " Runs long, hem will stack at the floor.";
     else if (floor > 9) note += " Sits cropped above the ankle.";
   }
+  const sizes = Object.keys(p.sizes);
+  if (size === sizes[sizes.length - 1]) note = note.replace("Try one size up.", "This is our largest size.");
   return { ...v, note, ease };
 }

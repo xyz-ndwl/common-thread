@@ -7,7 +7,7 @@ export default function Lookbook() {
     <section className="section" id="lookbook">
       <div className="section-head">
         <div className="sec-title">
-          <p className="sec-eyebrow">Fits that passed the check</p>
+          <p className="sec-eyebrow">Styled by Common Thread</p>
           <h2>Lookbook</h2>
         </div>
         <a href="#new" className="view-all">Shop the look <span aria-hidden="true">→</span></a>

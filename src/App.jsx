@@ -12,7 +12,7 @@ import Toast from "./components/Toast.jsx";
 
 import Hero from "./sections/Hero.jsx";
 import NewArrivals from "./sections/NewArrivals.jsx";
-import FitCheck from "./sections/fit/FitCheck.jsx";
+import SizeFinder from "./sections/fit/SizeFinder.jsx";
 import Lookbook from "./sections/Lookbook.jsx";
 import Why from "./sections/Why.jsx";
 import FinalCta from "./sections/FinalCta.jsx";
@@ -38,7 +38,7 @@ export default function App() {
       <main id="top">
         <Hero />
         <NewArrivals />
-        <FitCheck />
+        <SizeFinder />
         <Lookbook />
         <Why />
         <FinalCta />

@@ -1,7 +1,7 @@
 export const BRAND = {
-  name: "FIT CHECK",
-  tagline: "Pass the fit check before checkout.",
-  email: "hello@fitcheck.ph",
-  instagram: "@fitcheck",
+  name: "COMMON THREAD",
+  tagline: "Basics we all have in common.",
+  email: "hello@commonthread.example",
+  instagram: "@commonthread",
   year: 2026,
 };

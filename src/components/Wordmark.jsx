@@ -98,7 +98,7 @@ export default function Wordmark() {
   }, []);
 
   return (
-    <p className="footer-mark" aria-hidden="true" ref={mark}>
+    <p className="footer-mark" aria-hidden="true" ref={mark} style={{ "--n": chars.length }}>
       {chars.map((ch, i) =>
         ch === " " ? <span key={i} className="fm-space" /> : <span key={i} className="fm-letter" style={{ "--c": COLOR }}>{ch}</span>
       )}
