@@ -76,10 +76,11 @@ export function ShopProvider({ children }) {
     addToBag: (entries, message) =>
       requireAuth("Log in or create an account to add pieces to your bag.", () => {
         updateBag((lines) => {
-          for (const { id, size } of entries) {
-            const line = lines.find((i) => i.id === id && i.size === size);
+          for (const { id, size, color } of entries) {
+            const c = color || findProduct(id).color;
+            const line = lines.find((i) => i.id === id && i.size === size && (i.color || findProduct(id).color) === c);
             if (line) line.qty += 1;
-            else lines.push({ id, size, qty: 1 });
+            else lines.push({ id, size, color: c, qty: 1 });
           }
           return lines;
         });

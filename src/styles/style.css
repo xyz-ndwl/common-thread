@@ -1196,3 +1196,10 @@ html { scroll-padding-top: 72px; }
   .site-header .nav.is-open { display: flex; }
   .site-header .nav a { padding: 14px 0; font-size: 13px; }
 }
+
+.swatch-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.swatch-row .swatches { margin-top: 0; gap: 7px; }
+.swatch-btn { width: 16px; height: 16px; padding: 0; border: 0; cursor: pointer; transition: box-shadow 0.15s; }
+.swatch-btn:hover { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); }
+.swatch-btn.is-on { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink); }
+.swatch-row .color { font: 400 11px var(--mono); color: var(--mute); }

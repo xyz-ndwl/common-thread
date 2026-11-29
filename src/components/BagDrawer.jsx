@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { findProduct, peso } from "../data/products.js";
+import { findProduct, peso, photoFor } from "../data/products.js";
 import { FREE_SHIP, useShop } from "../context/ShopContext.jsx";
 import { CloseIcon } from "./Icons.jsx";
 
@@ -38,11 +38,11 @@ export default function BagDrawer() {
             bag.map((line, idx) => {
               const p = findProduct(line.id);
               return (
-                <li className="bag-item" key={`${line.id}-${line.size}`}>
-                  <div className="bag-thumb"><img className="is-cutout" src={p.cardSrc} alt="" /></div>
+                <li className="bag-item" key={`${line.id}-${line.size}-${line.color || ""}`}>
+                  <div className="bag-thumb"><img className={p.colors ? "is-photo" : "is-cutout"} src={photoFor(p, line.color)} alt="" /></div>
                   <div className="bag-info">
                     <p className="bag-name">{p.name}</p>
-                    <p className="bag-meta">{p.color} · {line.size}</p>
+                    <p className="bag-meta">{line.color || p.color} · {line.size}</p>
                     <div className="qty" role="group" aria-label={`Quantity for ${p.name}`}>
                       <button type="button" aria-label="Decrease" onClick={() => changeQty(idx, -1)}>−</button>
                       <span>{line.qty}</span>

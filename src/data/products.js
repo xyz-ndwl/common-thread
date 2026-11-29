@@ -5,7 +5,12 @@ export const PRODUCTS = [
     price: 2490,
     category: "top",
     color: "Olive",
-    swatches: ["#4f5141", "#141414", "#e9e4d9"],
+    colors: [
+      { name: "Olive", hex: "#4f5141", photo: "assets/photos/products/hoodie-olive.webp" },
+      { name: "Black", hex: "#141414", photo: "assets/photos/products/hoodie-black.webp" },
+      { name: "Heather Grey", hex: "#8e8e8e", photo: "assets/photos/products/hoodie-heather-grey.webp" },
+      { name: "Burgundy", hex: "#5e1420", photo: "assets/photos/products/hoodie-burgundy.webp" },
+    ],
     cutout: "assets/photos/fit/olive-hoodie.webp",
     model3d: { fem: "assets/models/clothes/olive-hoodie-women.glb", masc: "assets/models/clothes/olive-hoodie-men.glb" },
     features: ["400 gsm fleece", "Double-layer hood", "Kangaroo pocket"],
@@ -66,13 +71,18 @@ export const peso = (n) => "₱" + n.toLocaleString("en-PH");
 export const findProduct = (id) => PRODUCTS.find((p) => p.id === id);
 
 for (const p of PRODUCTS) {
-  if (p.cutout) {
+  if (p.colors?.length) {
+    p.hasPhoto = true;
+    p.cardSrc = p.colors[0].photo;
+    p.thumbSrc = p.cutout || p.colors[0].photo;
+  } else if (p.cutout) {
     p.isCutout = true;
     p.cardSrc = p.thumbSrc = p.cutout;
-    
   } else {
     p.hasPhoto = !!p.photo;
     p.cardSrc = p.photo || p.image;
     p.thumbSrc = p.image;
   }
 }
+
+export const photoFor = (p, colorName) => p.colors?.find((c) => c.name === colorName)?.photo || p.cardSrc;
