@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Fitting Room — FITFORM</title>
+  <meta name="description" content="Try every FITFORM piece on a 3D body shaped like yours, then get your best size." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body class="page-fitting-room">
+
+  <header class="site-header" id="siteHeader">
+    <a href="index.html" class="logo">FITFORM</a>
+    <nav class="nav" id="nav">
+      <a href="index.html#new">Shop</a>
+      <a href="fitting-room.html" aria-current="page">Fitting Room</a>
+      <a href="index.html#lookbook">Lookbook</a>
+      <a href="index.html#new">New Arrivals</a>
+      <a href="#contact" data-info="contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search" aria-expanded="false" aria-controls="searchPanel">
+        <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      </button>
+      <button class="icon-btn account-btn" id="accountBtn" aria-label="Log in or sign up">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        <span class="account-initials" id="accountInitials" hidden></span>
+      </button>
+      <button class="icon-btn bag-btn" id="bagBtn" aria-label="Open bag" aria-expanded="false" aria-controls="bagDrawer">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="bag-count" id="bagCount" hidden>0</span>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="fit fit-page" id="fit">
+      <div class="fit-inner">
+        <div class="section-head">
+          <h1 class="fr-title">The Fitting Room</h1>
+          <span class="view-all muted">Sizes in cm · weight in kg</span>
+        </div>
+
+        <div class="fit-layout">
+          <div class="fit-panel">
+            <h3 class="fit-title">Build<br />your body</h3>
+            <div class="seg" role="group" aria-label="Body type">
+              <button type="button" data-type="masc" class="is-on">Masculine</button>
+              <button type="button" data-type="fem">Feminine</button>
+            </div>
+            <div class="sliders" id="sliders"></div>
+            <div class="fit-meta">
+              <span>BMI <b id="bmi">22.5</b></span>
+              <button type="button" class="text-btn" id="resetBody">Reset</button>
+            </div>
+            <p class="hint">Chest, waist and hips follow your height and weight. Fine-tune them if you know your measurements.</p>
+          </div>
+
+          <div class="fit-stage">
+            <div class="view-toggle" role="group" aria-label="View">
+              <button type="button" class="is-on" data-view="3d" aria-pressed="true">3D</button>
+              <button type="button" data-view="photo" aria-pressed="false">Photo</button>
+            </div>
+            <div id="avatar3d"></div>
+
+            <div id="stage" hidden></div>
+
+            <div class="avatar-controls">
+              <span>DRAG TO ROTATE</span>
+              <button type="button" id="resetAvatar">
+                RESET VIEW
+              </button>
+            </div>
+          </div>
+
+          <div class="fit-panel">
+            <h3 class="fit-title">Pick<br />the fit</h3>
+            <div id="picker"></div>
+            <div id="worn" class="worn"></div>
+            <div class="fit-total">
+              <span>Outfit total</span>
+              <b id="total">₱0</b>
+            </div>
+            <button type="button" class="btn btn-solid btn-block" id="addOutfit">Add outfit to bag</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">FITFORM</a>
+      <p>FITFORM is a streetwear label built on functional design, neutral tones and clothes that fit the body you actually have.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="index.html#new">New Arrivals</a>
+      <a href="index.html#lookbook">Lookbook</a>
+      <a href="fitting-room.html">Fitting Room</a>
+    </div>
+    <div class="footer-col">
+      <h4>Customer Care</h4>
+      <a href="#shipping" data-info="shipping">Shipping &amp; Returns</a>
+      <a href="#size-guide" data-info="sizes">Size Guide</a>
+      <a href="#faq" data-info="faq">FAQ</a>
+      <a href="#contact" data-info="contact">Contact us</a>
+    </div>
+    <form class="footer-col newsletter" id="newsletter">
+      <h4>Newsletter</h4>
+      <p>Get updates on new drops and exclusive offers.</p>
+      <div class="field">
+        <input type="email" placeholder="Enter your email" aria-label="Email" required />
+        <button type="submit" aria-label="Subscribe">→</button>
+      </div>
+      <p class="form-note" id="newsNote" hidden>Thanks, you're on the list.</p>
+    </form>
+    <p class="copyright">© 2026 FITFORM. All rights reserved.</p>
+  </footer>
+
+  <div class="search-panel" id="searchPanel" hidden>
+    <div class="search-inner">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input type="search" id="searchInput" placeholder="Search hoodies, cargo, caps…" aria-label="Search products" autocomplete="off" />
+      </label>
+      <button type="button" class="text-btn" id="searchClose">Close</button>
+    </div>
+    <ul class="search-results" id="searchResults"></ul>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="bagDrawer" aria-label="Shopping bag" aria-hidden="true" inert>
+    <div class="drawer-head">
+      <h2>Your bag <span id="bagTitleCount"></span></h2>
+      <button type="button" class="icon-btn" id="bagClose" aria-label="Close bag">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="ship-meter" id="shipMeter"></div>
+    <ul class="bag-list" id="bagList"></ul>
+    <div class="drawer-foot">
+      <div class="fit-total"><span>Subtotal</span><b id="bagSubtotal">₱0</b></div>
+      <button type="button" class="btn btn-solid btn-block" id="checkoutBtn">Checkout</button>
+      <p class="drawer-note">Demo site: checkout isn't live.</p>
+    </div>
+  </aside>
+
+  <dialog class="info auth" id="authDialog" aria-labelledby="authTitle">
+    <div class="info-head">
+      <h2 id="authTitle">Account</h2>
+      <button type="button" class="icon-btn" id="authClose" aria-label="Close">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="info-body">
+      <p class="auth-reason" id="authReason" hidden></p>
+
+      <div id="authForms">
+        <div class="seg auth-tabs" role="tablist" aria-label="Log in or sign up">
+          <button type="button" role="tab" class="is-on" data-auth-tab="login" aria-selected="true">Log in</button>
+          <button type="button" role="tab" data-auth-tab="signup" aria-selected="false">Sign up</button>
+        </div>
+
+        <form class="contact-form" id="loginForm" novalidate>
+          <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+          <label>Password<input type="password" name="password" required autocomplete="current-password" /></label>
+          <p class="form-error" data-error hidden></p>
+          <button type="submit" class="btn btn-solid btn-block">Log in</button>
+          <p class="auth-switch">New to FITFORM? <button type="button" class="text-btn" data-auth-tab="signup">Create an account</button></p>
+        </form>
+
+        <form class="contact-form" id="signupForm" novalidate hidden>
+          <label>Name<input name="name" required autocomplete="name" /></label>
+          <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+          <label>Password <small>(at least 8 characters)</small><input type="password" name="password" required minlength="8" autocomplete="new-password" /></label>
+          <p class="form-error" data-error hidden></p>
+          <button type="submit" class="btn btn-solid btn-block">Create account</button>
+          <p class="auth-switch">Already have an account? <button type="button" class="text-btn" data-auth-tab="login">Log in</button></p>
+        </form>
+      </div>
+
+      <div id="authProfile" hidden>
+        <p class="auth-hello">Hi, <b id="profileName"></b></p>
+        <p class="muted" id="profileEmail"></p>
+        <div class="auth-actions">
+          <button type="button" class="btn btn-solid btn-block" id="profileBag">View bag</button>
+          <button type="button" class="btn btn-outline btn-block" id="logoutBtn">Log out</button>
+        </div>
+      </div>
+
+      <p class="auth-note">Demo login: accounts are saved only in this browser.</p>
+    </div>
+  </dialog>
+
+  <dialog class="info" id="infoDialog" aria-labelledby="infoTitle">
+    <div class="info-head">
+      <h2 id="infoTitle"></h2>
+      <button type="button" class="icon-btn" id="infoClose" aria-label="Close">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="info-body" id="infoBody"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/fit.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script type="module" src="js/avatar3d.js"></script>
+</body>
+</html>
