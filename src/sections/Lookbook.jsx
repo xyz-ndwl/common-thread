@@ -1,6 +1,13 @@
 import { BRAND } from "../brand.js";
 
-const LOOKS = [1, 2, 3, 4];
+const LOOKS = [
+  ["look-3", "50% 18%"],
+  ["halfzip-woman", "50% 25%"],
+  ["leather-skirt", "50% 25%"],
+  ["hero-bomber", "50% 20%"],
+  ["tee-stairs", "50% 40%"],
+  ["look-2", "50% 20%"],
+];
 
 export default function Lookbook() {
   return (
@@ -10,9 +17,9 @@ export default function Lookbook() {
         <a href="#new">Shop the look →</a>
       </div>
       <div className="lb-strip">
-        {LOOKS.map((n) => (
-          <figure key={n} className="lb-panel">
-            <img src={`assets/photos/models/look-${n}.webp`} alt={`${BRAND.name} look ${n}`} loading="lazy" />
+        {LOOKS.map(([file, focus], i) => (
+          <figure key={file} className="lb-panel">
+            <img src={`assets/photos/models/${file}.webp`} alt={`${BRAND.name} look ${i + 1}`} loading="lazy" style={{ objectPosition: focus }} />
           </figure>
         ))}
         <h2 className="lb-word">Lookbook</h2>

@@ -1,12 +1,4 @@
 import { BRAND } from "../brand.js";
-import { findProduct, peso } from "../data/products.js";
-
-const Barcode = ({ code }) => (
-  <span className="sh-code" aria-hidden="true">
-    <span className="barcode" />
-    <small>{code}</small>
-  </span>
-);
 
 const FEATURES = [
   {
@@ -16,7 +8,7 @@ const FEATURES = [
   },
   {
     title: "Heavyweight",
-    text: "400 gsm fleece",
+    text: "Built to last",
     icon: <><path d="M4 7l8-4 8 4-8 4z" /><path d="M4 12l8 4 8-4M4 17l8 4 8-4" /></>,
   },
   {
@@ -26,16 +18,10 @@ const FEATURES = [
   },
 ];
 
-const CARDS = [
-  ["olive-hoodie", "CT-01", "sh-a"],
-  ["black-cargo", "CT-04", "sh-b"],
-  ["cream-crewneck", "CT-02", "sh-c"],
-];
-
 export default function Hero() {
   return (
     <section className="sh">
-      <p className="sh-ghost" aria-hidden="true">COMMON</p>
+      <img className="sh-bg" src="assets/photos/models/hero.webp" alt={`${BRAND.name} model in a black tee and wide-leg pants`} width="1675" height="939" fetchpriority="high" />
 
       <div className="sh-copy">
         <p className="sh-eyebrow">New collection · {BRAND.year}</p>
@@ -60,29 +46,16 @@ export default function Hero() {
         </ul>
 
         <div className="sh-cta">
-          <a href="#new" className="sh-btn">Shop now <span aria-hidden="true">→</span></a>
+          <a href="#shop" className="sh-btn">Shop now <span aria-hidden="true">→</span></a>
           <a href="#fit" className="sh-link">Find your size</a>
         </div>
       </div>
 
-      <div className="sh-collage">
-        <figure className="sh-shot sh-main">
-          <img src="assets/photos/models/hero.webp" alt={`${BRAND.name} model in a black tee and wide-leg pants`} fetchpriority="high" />
-          <Barcode code="DROP 01 · STREET BASICS" />
-        </figure>
-        {CARDS.map(([id, code, cls]) => {
-          const p = findProduct(id);
-          return (
-            <a key={id} href="#new" className={`sh-shot sh-prod ${cls}`} aria-label={`${p.name}, ${peso(p.price)}`}>
-              <img src={p.cardSrc} alt="" loading="lazy" />
-              <span className="sh-prod-name">{p.name}<b>{peso(p.price)}</b></span>
-              <Barcode code={code} />
-            </a>
-          );
-        })}
-        <span className="sh-side" aria-hidden="true">{BRAND.name} — Drop 01 — {BRAND.year}</span>
-        <span className="sh-stamp">{BRAND.year}<br />Collection <span aria-hidden="true">▸</span></span>
-      </div>
+      <span className="sh-side" aria-hidden="true">{BRAND.name} — Drop 01 — {BRAND.year}</span>
+      <span className="sh-code-tag" aria-hidden="true">
+        <span className="barcode" />
+        <small>Drop 01 · Street basics</small>
+      </span>
     </section>
   );
 }

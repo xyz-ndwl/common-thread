@@ -11,6 +11,7 @@ import InfoDialog from "./components/InfoDialog.jsx";
 import Toast from "./components/Toast.jsx";
 
 import Hero from "./sections/Hero.jsx";
+import Categories from "./sections/Categories.jsx";
 import NewArrivals from "./sections/NewArrivals.jsx";
 import SizeFinder from "./sections/fit/SizeFinder.jsx";
 import Lookbook from "./sections/Lookbook.jsx";
@@ -37,6 +38,7 @@ export default function App() {
       <Header />
       <main id="top">
         <Hero />
+        <Categories />
         <NewArrivals />
         <SizeFinder />
         <Lookbook />
