@@ -3,22 +3,24 @@ import { PRODUCTS, SHOP_TABS, inTab, peso } from "../data/products.js";
 import { useFit } from "../context/FitContext.jsx";
 import { useShop } from "../context/ShopContext.jsx";
 import { BRAND } from "../brand.js";
+import { CartAddIcon } from "../components/Icons.jsx";
 
 function ProductCard({ p }) {
   const { select, sizeFor } = useFit();
   const { addToBag, toast } = useShop();
   const [colorIdx, setColorIdx] = useState(0);
   const color = p.colors[colorIdx];
+  const mine = sizeFor(p);
+  const [picked, setPicked] = useState(null);
+  const size = picked || mine;
 
   function view() {
     select(p.id, color.name);
     document.getElementById("fit")?.scrollIntoView({ behavior: "smooth" });
   }
   function add() {
-    const size = sizeFor(p);
     if (!size) {
-      view();
-      toast("Type your height and weight to get your size first.");
+      toast("Pick your size first.");
       return;
     }
     addToBag([{ id: p.id, size, color: color.name }], `${p.name}, ${color.name} (${size}) added to bag`);
@@ -29,10 +31,11 @@ function ProductCard({ p }) {
       <div className="card-media">
         {p.isNew && <span className="card-badge">New</span>}
         <img className="is-photo" src={color.photo} alt={`${p.name}, ${color.name}`} loading="lazy" />
-        <div className="card-actions">
-          <button type="button" className="chip-btn" onClick={view}>{p.model3d ? "View in 3D" : "Get my size"}</button>
-          <button type="button" className="chip-btn chip-dark" onClick={add}>Add to bag</button>
-        </div>
+        {color.model3d && (
+          <div className="card-actions">
+            <button type="button" className="chip-btn chip-3d" onClick={view}>View in 3D</button>
+          </div>
+        )}
       </div>
       <h3>{p.name}</h3>
       <p className="price">{peso(p.price)}</p>
@@ -54,6 +57,29 @@ function ProductCard({ p }) {
           </div>
         )}
         <span className="color">{color.name}</span>
+      </div>
+      <div className="card-sizes" role="group" aria-label={`${p.name} sizes`}>
+        {Object.keys(p.sizes).map((s) => (
+          <button
+            key={s}
+            type="button"
+            className={`${s === size ? "is-on" : ""}${s === mine ? " is-mine" : ""}`.trim() || undefined}
+            aria-pressed={s === size}
+            title={s === mine ? "Suggested for you" : undefined}
+            onClick={() => setPicked(s === picked ? null : s)}
+          >
+            {s}
+          </button>
+        ))}
+        <button
+          type="button"
+          className="card-cart"
+          aria-label={size ? `Add ${p.name}, ${color.name}, size ${size} to bag` : `Add ${p.name} to bag`}
+          title={size ? `Add to bag (${size})` : "Add to bag"}
+          onClick={add}
+        >
+          <CartAddIcon />
+        </button>
       </div>
     </article>
   );

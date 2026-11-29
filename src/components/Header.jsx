@@ -5,7 +5,7 @@ import Logo from "./Logo.jsx";
 import { SearchIcon } from "./Icons.jsx";
 
 const LINKS = [
-  { href: "#shop", label: "Shop" },
+  { href: "#shop", label: "Shop", also: ["products"] },
   { href: "#fit", label: "Size Finder" },
   { href: "#lookbook", label: "Lookbook" },
   { href: "#contact", label: "Contact" },
@@ -17,7 +17,7 @@ export default function Header() {
   const { user, bag, bagOpen, search, openSearch, closeSearch, openAuth, openBag } = useShop();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const active = useActiveSection(LINKS.map((l) => l.href.slice(1)));
+  const active = useActiveSection(LINKS.flatMap((l) => [l.href.slice(1), ...(l.also || [])]));
   const count = bag.reduce((n, i) => n + i.qty, 0);
 
   useEffect(() => {
@@ -32,7 +32,7 @@ export default function Header() {
       <Logo />
       <nav className={`nav${menuOpen ? " is-open" : ""}`} id="nav" onClick={() => setMenuOpen(false)}>
         {LINKS.map((l) => {
-          const on = active === l.href.slice(1);
+          const on = active === l.href.slice(1) || !!l.also?.includes(active);
           return (
             <a key={l.href} href={l.href} className={on ? "is-active" : undefined} aria-current={on ? "true" : undefined}>
               {l.label}

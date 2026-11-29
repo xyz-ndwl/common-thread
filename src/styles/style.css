@@ -1248,3 +1248,37 @@ html { scroll-padding-top: 72px; }
   .shop-grid > :last-child:nth-child(odd) { width: calc(50% - 6px); }
 }
 .shop-grid > .card { min-width: 0; }
+
+.card-sizes { display: flex; gap: 4px; margin-top: 8px; }
+.card-sizes button:not(.card-cart) {
+  position: relative; min-width: 28px; height: 24px; padding: 0 6px; display: inline-grid; place-items: center;
+  border: 1px solid var(--line); background: transparent; cursor: pointer;
+  font: 500 10px var(--mono); letter-spacing: 0.04em; color: var(--mute);
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.card-sizes button:not(.card-cart):hover { border-color: var(--ink); color: var(--ink); }
+.card-sizes button.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.card-sizes button.is-mine::after {
+  content: ""; position: absolute; top: 2px; right: 2px; width: 4px; height: 4px; border-radius: 50%; background: currentColor;
+}
+
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-sizes { align-items: center; }
+.card-cart {
+  flex: none; margin-left: auto; width: 44px; height: 26px; display: grid; place-items: center;
+  border: 1px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.card-cart svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.card-cart:hover { background: var(--ink); color: #fff; }
+.shop-grid .card-actions { left: 50%; right: auto; transform: translate(-50%, 8px); width: auto; }
+.shop-grid .card:hover .card-actions, .shop-grid .card:focus-within .card-actions { transform: translate(-50%, 0); }
+.shop-grid .card-actions .chip-btn { padding: 0 18px; }
+@media (max-width: 760px) {
+  .shop-grid .card-actions { position: absolute; opacity: 1; left: 50%; bottom: 8px; margin: 0; width: auto; transform: translate(-50%, 0); }
+  .shop-grid .card-actions .chip-btn { padding: 0 12px; height: 30px; }
+  .card-cart { width: 40px; flex: none; }
+  .card-sizes button:not(.card-cart) { min-width: 0; flex: 1; padding: 0; }
+}
+.chip-3d { background: #fff; color: var(--ink); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14); }
+.chip-3d:hover { background: var(--ink); color: #fff; }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BASE_MODELS, photoFor } from "../../data/products.js";
+import { BASE_MODELS, modelFor, photoFor } from "../../data/products.js";
 import { useFit } from "../../context/FitContext.jsx";
 import Viewer3D from "./Viewer3D.jsx";
 
@@ -9,7 +9,7 @@ export default function Stage() {
   const { product, colorName, body, size, result, failed3d, markFailed3d } = useFit();
   const [resetKey, setResetKey] = useState(0);
 
-  const glb = product ? glbFor(product.model3d, body.type) : glbFor(BASE_MODELS, body.type);
+  const glb = product ? glbFor(modelFor(product, colorName), body.type) : glbFor(BASE_MODELS, body.type);
   const url = glb && !failed3d.includes(glb) ? glb : null;
 
   return (

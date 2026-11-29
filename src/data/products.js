@@ -1,4 +1,5 @@
 const photo = (name) => `assets/photos/products/${name}.webp`;
+const glb = (name) => ({ fem: `assets/models/clothes/${name}-women.glb`, masc: `assets/models/clothes/${name}-men.glb` });
 const duo = (a, b) => `linear-gradient(135deg, ${a} 50%, ${b} 50%)`;
 
 const TOP_SIZES = (chest, length) =>
@@ -16,7 +17,6 @@ export const PRODUCTS = [
       { name: "Heather Grey", hex: "#8e8e8e", photo: photo("hoodie-heather-grey") },
       { name: "Burgundy", hex: "#5e1420", photo: photo("hoodie-burgundy") },
     ],
-    model3d: { fem: "assets/models/clothes/olive-hoodie-women.glb", masc: "assets/models/clothes/olive-hoodie-men.glb" },
     features: ["400 gsm fleece", "Double-layer hood", "Kangaroo pocket"],
     idealEase: 30,
     sizes: {
@@ -143,10 +143,9 @@ export const PRODUCTS = [
     price: 2290,
     category: "bottom",
     colors: [
-      { name: "Black", hex: "#141414", photo: photo("cargo-black") },
+      { name: "Black", hex: "#141414", photo: photo("cargo-black"), model3d: glb("black-cargo") },
       { name: "Khaki", hex: "#b9a98a", photo: photo("cargo-khaki") },
     ],
-    model3d: { fem: "assets/models/clothes/black-cargo-women.glb", masc: "assets/models/clothes/black-cargo-men.glb" },
     features: ["Side cargo pockets", "Wide leg", "Cotton twill"],
     idealEase: 14,
     sizes: {
@@ -212,5 +211,7 @@ for (const p of PRODUCTS) {
   p.color = p.colors[0].name;
   p.cardSrc = p.thumbSrc = p.colors[0].photo;
 }
+
+export const modelFor = (p, colorName) => p.colors.find((c) => c.name === colorName)?.model3d || null;
 
 export const photoFor = (p, colorName) => p.colors?.find((c) => c.name === colorName)?.photo || p.cardSrc;
