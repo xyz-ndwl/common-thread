@@ -41,7 +41,7 @@ export default function SizeBar() {
         <span className="sb-icon"><Ruler /></span>
         <div>
           <b>Your size</b>
-          <span>Enter it once. Every piece shows the size that fits you.</span>
+          <span>Scroll or tap ▲▼ to set. We'll show your size on every piece.</span>
         </div>
       </div>
       <SizeForm className="sb-form" />

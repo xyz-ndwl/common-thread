@@ -57,7 +57,6 @@ export default function Hero() {
               <small>{measures ? "Your size" : "Not sure of your size?"}</small>
               <b>{measures ? `${measures.height} cm · ${measures.weight} kg` : "Find your size"}</b>
             </span>
-            <span className="sh-size-arrow" aria-hidden="true">↓</span>
           </button>
         </div>
       </div>
