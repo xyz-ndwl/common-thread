@@ -1,10 +1,11 @@
 import { useEffect, useRef } from "react";
 import { findProduct, peso, thumbFor } from "../data/products.js";
-import { FREE_SHIP, useShop } from "../context/ShopContext.jsx";
+import { FREE_SHIP } from "../lib/checkout.js";
+import { useShop } from "../context/ShopContext.jsx";
 import { CloseIcon } from "./Icons.jsx";
 
 export default function BagDrawer() {
-  const { user, bag, bagOpen, setBagOpen, changeQty, removeLine, checkout, setShopTab } = useShop();
+  const { bag, bagOpen, setBagOpen, changeQty, removeLine, checkout, setShopTab } = useShop();
   const closeBtn = useRef(null);
   const count = bag.reduce((n, i) => n + i.qty, 0);
   const subtotal = bag.reduce((sum, i) => sum + findProduct(i.id).price * i.qty, 0);
@@ -76,9 +77,9 @@ export default function BagDrawer() {
         <div className="drawer-foot" hidden={count === 0}>
           <div className="fit-total"><span>Subtotal</span><b>{peso(subtotal)}</b></div>
           <button type="button" className="btn btn-solid btn-block" disabled={count === 0} onClick={checkout}>
-            {user ? "Checkout" : "Log in to checkout"}
+            Checkout
           </button>
-          <p className="drawer-note">Demo site: checkout isn't live.</p>
+          <p className="drawer-note">Demo store: no real payment.</p>
         </div>
       </aside>
     </>

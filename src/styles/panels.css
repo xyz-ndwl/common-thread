@@ -1,5 +1,5 @@
 /* =========================================================
-   PANELS: bag, search, info dialog, log in
+   PANELS: bag, search, info dialog
    ========================================================= */
 
 /* Small thumbnail in search results */
@@ -94,19 +94,6 @@
 .info-body details { border-bottom: 1px solid var(--line); padding: 12px 0; }
 .info-body summary { cursor: pointer; font-weight: 700; }
 .info-body details p { margin-top: 6px; color: var(--mute); }
-.contact-form { display: grid; gap: 14px; margin-top: 18px; }
-.contact-form label { display: grid; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.contact-form input, .contact-form textarea {
-  border: 1px solid var(--line);
-  padding: 10px 12px;
-  font: 400 14px var(--body);
-  letter-spacing: 0;
-  text-transform: none;
-  resize: vertical;
-  background: var(--mist);
-  border-color: transparent;
-}
-.contact-form input:focus, .contact-form textarea:focus { outline-offset: -1px; background: var(--paper); outline: 1.5px solid var(--ink); }
 
 /* Bag drawer */
 body.no-scroll { overflow: hidden; }
@@ -187,18 +174,3 @@ body.no-scroll { overflow: hidden; }
 .drawer-foot { padding: 16px 24px 24px; border-top: 1px solid var(--line); }
 .drawer-foot .fit-total { margin-top: 0; }
 .drawer-note { font-size: 11px; color: var(--mute); margin-top: 10px; text-align: center; }
-
-/* Log in / Sign up */
-.auth { width: min(440px, calc(100% - 32px)); }
-.auth-reason { margin: 16px 0 0; padding: 12px 14px; background: var(--mist); font-size: 13px; }
-.auth-tabs { margin: 18px 0 4px; }
-.auth-tabs button { height: 40px; }
-.auth .contact-form { margin-top: 14px; }
-.auth .contact-form label small { font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--mute); }
-.form-error { color: var(--error); font-size: 12.5px; margin: -2px 0 0; }
-.auth-switch { font-size: 13px; text-align: center; margin: 2px 0 0; }
-.auth-switch .text-btn { font-size: 12px; }
-.auth-hello { font-size: 20px; margin-top: 18px; }
-.auth-actions { display: grid; gap: 10px; margin-top: 20px; }
-.auth-note { font-size: 11px; color: var(--mute); text-align: center; margin-top: 18px; }
-.auth form[hidden], .auth [hidden] { display: none; }

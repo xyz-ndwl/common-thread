@@ -85,18 +85,6 @@
   font: 500 10px/17px var(--mono);
   text-align: center;
 }
-.account-btn.is-in svg { display: none; }
-.account-initials {
-  width: 30px;
-  height: 30px;
-  display: grid;
-  place-items: center;
-  background: var(--ink);
-  color: var(--paper);
-  font: 700 11px var(--body);
-  letter-spacing: 0.04em;
-}
-.account-initials[hidden] { display: none; }
 
 /* Tablet and phone: "☰" menu */
 @media (max-width: 1024px) {

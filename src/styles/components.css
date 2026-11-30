@@ -19,8 +19,6 @@
 .btn-solid { background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink); }
 .btn-solid:hover { background: var(--paper); color: var(--ink); }
 .btn-solid:disabled { background: var(--line); color: var(--mute); cursor: not-allowed; }
-.btn-outline { border: 1.5px solid var(--ink); background: var(--paper); }
-.btn-outline:hover { background: var(--ink); color: var(--paper); }
 .btn-block { width: 100%; }
 .text-btn {
   font: 500 11px var(--mono);
@@ -78,7 +76,6 @@
 .anim .section-head[data-reveal][data-in]::after { transform: scaleX(1); }
 
 /* Small parts */
-.muted { color: var(--mute); font-family: var(--mono); font-weight: 400; letter-spacing: 0.04em; }
 .seg { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); margin-bottom: 22px; overflow: hidden; }
 .seg button { height: 38px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .seg button.is-on { background: var(--ink); color: var(--paper); }

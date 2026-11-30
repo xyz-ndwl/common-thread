@@ -11,7 +11,7 @@ import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import SearchPanel from "./components/SearchPanel.jsx";
 import BagDrawer from "./components/BagDrawer.jsx";
-import AuthDialog from "./components/AuthDialog.jsx";
+import Checkout from "./components/Checkout.jsx";
 import InfoDialog from "./components/InfoDialog.jsx";
 import QuickView from "./components/QuickView.jsx";
 import Toast from "./components/Toast.jsx";
@@ -57,7 +57,7 @@ export default function App() {
 
       <SearchPanel />
       <BagDrawer />
-      <AuthDialog />
+      <Checkout />
       <InfoDialog />
       <QuickView />
       <Toast />

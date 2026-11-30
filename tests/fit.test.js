@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { estimate, easeFor, recommend, verdict } from "../src/lib/fit.js";
+import { EMPTY, FREE_SHIP, REGIONS, arrival, checkDetails, orderNumber, shippingFee } from "../src/lib/checkout.js";
 import { PRODUCTS, SHOP_TABS, OUTFITS, inTab, findProduct, outfitWith } from "../src/data/products.js";
 
 const body = (type, height, weight) => ({ type, height, weight, ...estimate(type, height, weight) });
@@ -110,4 +111,31 @@ test("outfits: each look has one top or outerwear and one bottom in real colors"
 test("outfitWith: finds the look of every product in an outfit", () => {
   for (const o of OUTFITS) for (const x of o.pieces) assert.ok(outfitWith(x.id, x.color), `${x.id} ${x.color}`);
   assert.equal(outfitWith("boxy-tee", "Black"), null);
+});
+
+test("shipping: depends on the region, and is free from the free-shipping amount", () => {
+  assert.equal(shippingFee("", 1000), null);
+  for (const r of REGIONS) {
+    assert.equal(shippingFee(r.key, FREE_SHIP - 1), r.fee);
+    assert.equal(shippingFee(r.key, FREE_SHIP), 0);
+  }
+});
+
+test("checkout details: blank and wrong fields are reported, good ones pass", () => {
+  const ok = { ...EMPTY, email: "jamie@example.com", first: "Jamie", last: "Cruz", address: "123 Sample Street", region: "ncr", phone: "0917 000 0000" };
+  assert.deepEqual(checkDetails(ok), {});
+  assert.deepEqual(Object.keys(checkDetails(EMPTY)), ["email", "first", "last", "address", "region", "phone"]);
+  assert.match(checkDetails({ ...ok, email: "jamie@" }).email, /valid email/);
+  assert.match(checkDetails({ ...ok, phone: "12" }).phone, /valid phone/);
+});
+
+test("order number: date and four digits", () => {
+  assert.equal(orderNumber(new Date(2026, 11, 1), 0), "CT-261201-1000");
+  assert.match(orderNumber(), /^CT-\d{6}-\d{4}$/);
+});
+
+test("arrival: counts working days and skips weekends", () => {
+  const friday = new Date(2026, 11, 4);
+  assert.equal(arrival("ncr", friday), "Dec 8 – Dec 9");
+  assert.equal(arrival("mindanao", friday), "Dec 10 – Dec 15");
 });

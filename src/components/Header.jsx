@@ -12,10 +12,8 @@ const LINKS = [
   { href: "#contact", label: "Contact" },
 ];
 
-const initials = (name) => name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-
 export default function Header() {
-  const { user, bag, bagOpen, search, openSearch, closeSearch, openAuth, openBag } = useShop();
+  const { bag, bagOpen, search, openSearch, closeSearch, openBag } = useShop();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const active = useActiveSection(LINKS.flatMap((l) => [l.href.slice(1), ...(l.also || [])]));
@@ -50,14 +48,6 @@ export default function Header() {
           onClick={() => (search.open ? closeSearch() : openSearch())}
         >
           <SearchIcon />
-        </button>
-        <button
-          className={`icon-btn account-btn${user ? " is-in" : ""}`}
-          aria-label={user ? `Account: ${user.name}` : "Log in or sign up"}
-          onClick={() => openAuth()}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" /></svg>
-          <span className="account-initials" hidden={!user}>{user ? initials(user.name) : ""}</span>
         </button>
         <button className="icon-btn bag-btn" aria-label="Open bag" aria-expanded={bagOpen} aria-controls="bagDrawer" onClick={openBag}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
