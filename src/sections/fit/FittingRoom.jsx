@@ -1,27 +1,27 @@
+import { useFit } from "../../context/FitContext.jsx";
 import Stage from "./Stage.jsx";
+import LookPicker from "./LookPicker.jsx";
 import OutfitPanel from "./OutfitPanel.jsx";
 
-export default function FittingRoom() {
-  return (
-    <section className="fit" id="fit">
-      <div className="fit-inner">
-        <div className="section-head">
-          <div className="sec-title">
-            <p className="sec-eyebrow">Try it on in 3D</p>
-            <h2>Fitting room</h2>
-          </div>
-          <ol className="fit-steps" aria-label="How it works">
-            <li><b>01</b> Add your size</li>
-            <li><b>02</b> Pick a look</li>
-            <li><b>03</b> Try it on in 3D</li>
-          </ol>
-        </div>
+const FITS = [["fem", "Women"], ["masc", "Men"]];
 
-        <div className="fit-layout fit-two">
-          <Stage />
-          <OutfitPanel />
-        </div>
+export default function FittingRoom() {
+  const { body, setBody } = useFit();
+  return (
+    <section className="fr" id="fit">
+      <div className="fr-panel fr-left">
+        <header className="fr-head">
+          <h2>Fitting room</h2>
+          <div className="fr-fit" role="group" aria-label="Fit">
+            {FITS.map(([key, label]) => (
+              <button key={key} type="button" className={body.type === key ? "is-on" : undefined} aria-pressed={body.type === key} onClick={() => setBody("type", key)}>{label}</button>
+            ))}
+          </div>
+        </header>
+        <LookPicker />
       </div>
+      <Stage />
+      <OutfitPanel />
     </section>
   );
 }

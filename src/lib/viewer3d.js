@@ -42,6 +42,7 @@ export async function createViewer(host) {
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.enablePan = false;
+  controls.enableZoom = false;
   controls.minPolarAngle = 0.35;
   controls.maxPolarAngle = Math.PI / 2 + 0.02;
   controls.autoRotate = true;
@@ -63,8 +64,6 @@ export async function createViewer(host) {
     } else {
       camera.position.set(0, size.y * 0.56, dist);
     }
-    controls.minDistance = dist * 0.45;
-    controls.maxDistance = dist * 1.5;
     controls.update();
   }
 

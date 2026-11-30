@@ -5,7 +5,7 @@ const GROUPS = [
   [".cat-tile", 110],
   ["#shopGrid .card", 90],
   [".lb-strip", 0],
-  [".fit-panel, .fit-stage", 120],
+  [".fr-panel", 120],
   [".why-statement, .why-grid li", 90],
   [".contact-info, .contact-card", 120],
   [".footer-brand, .footer-col", 80],
