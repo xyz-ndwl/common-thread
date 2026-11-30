@@ -6,13 +6,17 @@ export default function Modal({ open, onClose, title, className = "info", childr
 
   useEffect(() => {
     const dlg = ref.current;
-    if (open && !dlg.open) dlg.showModal();
+    if (open && !dlg.open) {
+      dlg.showModal();
+      dlg.focus();
+    }
     if (!open && dlg.open) dlg.close();
   }, [open]);
 
   return (
     <dialog
       ref={ref}
+      tabIndex={-1}
       className={className}
       aria-label={title}
       onClose={onClose}
