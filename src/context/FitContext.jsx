@@ -14,7 +14,7 @@ export const FIELDS = [
 export const DEFAULT_BODY = { type: "masc", height: null, weight: null, bust: null };
 
 function initialState() {
-  const state = { body: { ...DEFAULT_BODY }, outfitId: null, manualSize: {}, failed3d: [], sizeDialog: false };
+  const state = { body: { ...DEFAULT_BODY }, outfitId: null, manualSize: {}, failed3d: [], sizeOpen: false };
   const saved = read(FIT_KEY, null);
   if (saved?.body) {
     const { height, weight, bust } = saved.body;
@@ -32,8 +32,8 @@ function reducer(state, action) {
       return { ...state, body: { ...DEFAULT_BODY, type: state.body.type }, manualSize: {} };
     case "outfit":
       return { ...state, outfitId: action.id };
-    case "sizeDialog":
-      return { ...state, sizeDialog: action.open };
+    case "sizeOpen":
+      return { ...state, sizeOpen: action.open };
     case "size":
       return { ...state, manualSize: { ...state.manualSize, [action.id]: action.size } };
     case "failed3d":
@@ -76,8 +76,22 @@ export function FitProvider({ children }) {
       setBody: (key, value) => dispatch({ type: "body", key, value }),
       clearBody: () => dispatch({ type: "clear" }),
       selectOutfit: (id) => dispatch({ type: "outfit", id }),
-      openSize: () => dispatch({ type: "sizeDialog", open: true }),
-      closeSizeDialog: () => dispatch({ type: "sizeDialog", open: false }),
+      openSize: (scroll = true) => {
+        dispatch({ type: "sizeOpen", open: true });
+        setTimeout(() => {
+          const bar = document.getElementById("sizeBar");
+          if (!bar) return;
+          if (scroll) {
+            const top = bar.getBoundingClientRect().top + window.scrollY - 96;
+            window.scrollTo({ top, behavior: "smooth" });
+            setTimeout(() => {
+              if (Math.abs(bar.getBoundingClientRect().top - 96) > 40) window.scrollTo({ top: bar.getBoundingClientRect().top + window.scrollY - 96, behavior: "instant" });
+            }, 1200);
+          }
+          bar.querySelector("input")?.focus({ preventScroll: true });
+        }, 0);
+      },
+      closeSize: () => dispatch({ type: "sizeOpen", open: false }),
       chooseSize: (id, size) => dispatch({ type: "size", id, size }),
       markFailed3d: (url) => dispatch({ type: "failed3d", url }),
     };

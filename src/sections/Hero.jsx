@@ -49,13 +49,15 @@ export default function Hero() {
 
         <div className="sh-cta">
           <a href="#shop" className="sh-btn">Shop now <span aria-hidden="true">→</span></a>
-          <button type="button" className={`sh-size${measures ? " is-set" : ""}`} onClick={openSize}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v6H3z" /><path d="M7 9v3M11 9v4M15 9v3M19 9v4" /></svg>
-            {measures ? (
-              <span>Your size <b>{measures.height} cm · {measures.weight} kg</b><i>Edit</i></span>
-            ) : (
-              <span>Add your size</span>
-            )}
+          <button type="button" className={`sh-size${measures ? " is-set" : ""}`} onClick={() => openSize()}>
+            <span className="sh-size-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 9h18v6H3z" /><path d="M7 9v3M11 9v4M15 9v3M19 9v4" /></svg>
+            </span>
+            <span className="sh-size-text">
+              <small>{measures ? "Your size" : "Not sure of your size?"}</small>
+              <b>{measures ? `${measures.height} cm · ${measures.weight} kg` : "Find your size"}</b>
+            </span>
+            <span className="sh-size-arrow" aria-hidden="true">↓</span>
           </button>
         </div>
       </div>

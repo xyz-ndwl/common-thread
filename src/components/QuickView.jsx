@@ -27,7 +27,10 @@ function Body({ p, startColor, close }) {
     close();
     document.getElementById("fit")?.scrollIntoView({ behavior: "smooth" });
   }
-  const addSize = openSize;
+  function addSize() {
+    close();
+    openSize();
+  }
   function add() {
     if (!size) return toast("Pick your size first.");
     addToBag([{ id: p.id, size, color: color.name }], `${p.name}, ${color.name} (${size}) added to bag`);
