@@ -7,7 +7,6 @@ const GROUPS = [
   [".lb-strip", 0],
   [".fit-panel, .fit-stage", 120],
   [".why-statement, .why-grid li", 90],
-  [".cta > *", 90],
   [".contact-info, .contact-card", 120],
   [".footer-brand, .footer-col", 80],
 ];

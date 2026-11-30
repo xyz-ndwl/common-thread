@@ -17,7 +17,6 @@ import Shop from "./sections/Shop.jsx";
 import SizeFinder from "./sections/fit/SizeFinder.jsx";
 import Lookbook from "./sections/Lookbook.jsx";
 import Why from "./sections/Why.jsx";
-import FinalCta from "./sections/FinalCta.jsx";
 import Contact from "./sections/Contact.jsx";
 
 export default function App() {
@@ -78,7 +77,6 @@ export default function App() {
         <SizeFinder />
         <Lookbook />
         <Why />
-        <FinalCta />
         <Contact />
       </main>
       <Footer />
