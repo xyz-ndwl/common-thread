@@ -1,5 +1,6 @@
 import { BRAND } from "../brand.js";
 import { useFit } from "../context/FitContext.jsx";
+import { RulerIcon } from "../components/Icons.jsx";
 
 const FEATURES = [
   {
@@ -51,7 +52,7 @@ export default function Hero() {
           <a href="#shop" className="sh-btn">Shop now <span aria-hidden="true">→</span></a>
           <button type="button" className={`sh-size${measures ? " is-set" : ""}`} onClick={() => openSize()}>
             <span className="sh-size-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M3 9h18v6H3z" /><path d="M7 9v3M11 9v4M15 9v3M19 9v4" /></svg>
+              <RulerIcon />
             </span>
             <span className="sh-size-text">
               <small>{measures ? "Your size" : "Not sure of your size?"}</small>

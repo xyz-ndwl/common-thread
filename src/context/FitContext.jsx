@@ -47,9 +47,9 @@ function measuresFor(body) {
   if (!body.height || !body.weight) return null;
   const est = estimate(body.type === "fem" ? "fem" : "masc", body.height, body.weight);
   return {
-    type: body.type, height: body.height, weight: body.weight,
+    height: body.height, weight: body.weight,
     chest: body.bust || est.chest, waist: est.waist, hips: est.hips,
-    bustEstimated: !body.bust, estChest: est.chest,
+    estChest: est.chest,
   };
 }
 

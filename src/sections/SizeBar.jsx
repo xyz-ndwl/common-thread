@@ -1,11 +1,8 @@
 import { useState } from "react";
 import { useFit } from "../context/FitContext.jsx";
 import { useShop } from "../context/ShopContext.jsx";
+import { RulerIcon } from "../components/Icons.jsx";
 import SizeForm, { sizeSummary } from "../components/SizeForm.jsx";
-
-const Ruler = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v6H3z" /><path d="M7 9v3M11 9v4M15 9v3M19 9v4" /></svg>
-);
 
 export default function SizeBar() {
   const { body, measures, sizeOpen, openSize, closeSize, clearBody } = useFit();
@@ -24,7 +21,7 @@ export default function SizeBar() {
     return (
       <div className="size-bar is-set" id="sizeBar">
         <p className="sb-sum">
-          <span className="sb-icon"><Ruler /></span>
+          <span className="sb-icon"><RulerIcon /></span>
           <span>Your size: <b>{sizeSummary(body, measures)}</b><small>Every piece below shows the size that fits you.</small></span>
         </p>
         <div className="sb-links">
@@ -38,7 +35,7 @@ export default function SizeBar() {
   return (
     <form className="size-bar is-open" id="sizeBar" onSubmit={(e) => { e.preventDefault(); save(); }}>
       <div className="sb-head">
-        <span className="sb-icon"><Ruler /></span>
+        <span className="sb-icon"><RulerIcon /></span>
         <div>
           <b>Your size</b>
           <span>Scroll or tap ▲▼ to set. We'll show your size on every piece.</span>

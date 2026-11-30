@@ -39,7 +39,7 @@ export default function BagDrawer() {
               const p = findProduct(line.id);
               return (
                 <li className="bag-item" key={`${line.id}-${line.size}-${line.color || ""}`}>
-                  <div className="bag-thumb"><img className="is-photo" src={thumbFor(p, line.color)} alt="" /></div>
+                  <div className="bag-thumb"><img src={thumbFor(p, line.color)} alt="" /></div>
                   <div className="bag-info">
                     <p className="bag-name">{p.name}</p>
                     <p className="bag-meta">{line.color || p.color} · {line.size}</p>

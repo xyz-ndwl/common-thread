@@ -56,7 +56,7 @@ function Body({ p, startColor, close }) {
           <p className="qv-label">Color <b>{color.name}</b></p>
           <div className="swatches qv-swatches" role="group" aria-label="Colors">
             {p.colors.map((c, i) => (
-              <button key={c.name} type="button" className={`swatch swatch-btn${i === colorIdx ? " is-on" : ""}`}
+              <button key={c.name} type="button" className={`swatch-btn${i === colorIdx ? " is-on" : ""}`}
                 style={{ background: c.hex }} aria-label={c.name} aria-pressed={i === colorIdx} title={c.name}
                 onClick={() => setColorIdx(i)} />
             ))}

@@ -211,7 +211,6 @@ const smallOf = (src) => src.replace(/\.webp$/, "-500.webp");
 for (const p of PRODUCTS) {
   for (const c of p.colors) c.small = smallOf(c.photo);
   p.color = p.colors[0].name;
-  p.cardSrc = p.colors[0].photo;
   p.thumbSrc = p.colors[0].small;
 }
 export const srcSetOf = (c) => `${c.small} 500w, ${c.photo} 1000w`;

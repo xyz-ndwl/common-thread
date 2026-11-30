@@ -33,11 +33,11 @@ function ProductCard({ p }) {
       <div className="card-media">
         {p.isNew && <span className="card-badge">New</span>}
         <button type="button" className="card-open" aria-label={`Quick view: ${p.name}, ${color.name}`} onClick={() => openQuick(p.id, color.name)}>
-          <img className="is-photo" src={color.small} srcSet={srcSetOf(color)} sizes="(max-width: 760px) 46vw, (max-width: 1000px) 30vw, (max-width: 1200px) 23vw, 18vw" alt="" loading="lazy" decoding="async" width="500" height="500" />
+          <img src={color.small} srcSet={srcSetOf(color)} sizes="(max-width: 760px) 46vw, (max-width: 1000px) 30vw, (max-width: 1200px) 23vw, 18vw" alt="" loading="lazy" decoding="async" width="500" height="500" />
         </button>
         {look && (
           <div className="card-actions">
-            <button type="button" className="chip-btn chip-3d" onClick={view}>Try it on</button>
+            <button type="button" className="chip-btn" onClick={view}>Try it on</button>
           </div>
         )}
       </div>
@@ -50,7 +50,7 @@ function ProductCard({ p }) {
               <button
                 key={c.name}
                 type="button"
-                className={`swatch swatch-btn${i === colorIdx ? " is-on" : ""}`}
+                className={`swatch-btn${i === colorIdx ? " is-on" : ""}`}
                 style={{ background: c.hex }}
                 aria-label={c.name}
                 aria-pressed={i === colorIdx}
@@ -124,7 +124,7 @@ export default function Shop() {
         </div>
       </div>
       <SizeBar />
-      <div className={`product-grid shop-grid${switched.current ? " is-switched" : ""}`} id="shopGrid" role="tabpanel" key={shopTab}>
+      <div className={`shop-grid${switched.current ? " is-switched" : ""}`} id="shopGrid" role="tabpanel" key={shopTab}>
         {items.map((p) => <ProductCard key={p.id} p={p} />)}
       </div>
     </section>

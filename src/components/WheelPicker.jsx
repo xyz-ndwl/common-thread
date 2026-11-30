@@ -1,13 +1,11 @@
 import { useEffect, useMemo, useRef } from "react";
 
-export default function WheelPicker({ value, min, max, rest, emptyLabel, unit, label, onChange, row: ROW = 46, options, extra }) {
+export default function WheelPicker({ value, min, max, rest, emptyLabel, unit, label, onChange, row: ROW = 46 }) {
   const list = useMemo(() => {
-    if (options) return options.map((o) => o.value);
     const nums = [];
     for (let n = min; n <= max; n++) nums.push(n);
     return emptyLabel ? [null, ...nums] : nums;
-  }, [min, max, emptyLabel, options]);
-  const wordOf = (v) => options?.find((o) => o.value === v)?.label;
+  }, [min, max, emptyLabel]);
 
   const box = useRef(null);
   const userMoved = useRef(false);
@@ -55,23 +53,20 @@ export default function WheelPicker({ value, min, max, rest, emptyLabel, unit, l
     else if (e.key === "End") { e.preventDefault(); onChange(list[list.length - 1]); }
   }
 
-  const current = options ? wordOf(shown) : shown == null ? emptyLabel : `${shown} ${unit}`;
+  const current = shown == null ? emptyLabel : `${shown} ${unit}`;
 
   return (
-    <div className={`wheel${unset ? " is-unset" : ""}${options ? " is-words" : ""}`} style={{ "--row": `${ROW}px` }}>
-      <span className="wheel-label">
-        <span aria-hidden="true">{label}</span>
-        {extra}
-      </span>
+    <div className={`wheel${unset ? " is-unset" : ""}`} style={{ "--row": `${ROW}px` }}>
+      <span className="wheel-label" aria-hidden="true">{label}</span>
       <div
         ref={box}
         className="wheel-list"
         role="spinbutton"
         tabIndex={0}
         aria-label={label}
-        aria-valuemin={options ? undefined : min}
-        aria-valuemax={options ? undefined : max}
-        aria-valuenow={options ? undefined : shown ?? undefined}
+        aria-valuemin={min}
+        aria-valuemax={max}
+        aria-valuenow={shown ?? undefined}
         aria-valuetext={unset ? "Not set" : current}
         onScroll={onScroll}
         onWheel={markUser}
@@ -85,7 +80,7 @@ export default function WheelPicker({ value, min, max, rest, emptyLabel, unit, l
             className={`wheel-item${n === shown ? " is-on" : ""}`}
             onClick={() => { userMoved.current = true; box.current.scrollTo({ top: i * ROW, behavior: "smooth" }); onChange(n); }}
           >
-            {options ? wordOf(n) : n == null ? emptyLabel : <>{n}<small className="wheel-unit">{unit}</small></>}
+            {n == null ? emptyLabel : <>{n}<small className="wheel-unit">{unit}</small></>}
           </div>
         ))}
       </div>

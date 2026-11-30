@@ -112,7 +112,7 @@ export function ShopProvider({ children }) {
         return lines;
       }),
     removeLine: (index) => updateBag((lines) => (lines.splice(index, 1), lines)),
-    openAuth, closeAuth, requireAuth,
+    openAuth, closeAuth,
     setAuthTab: (tab) => setAuth((a) => ({ ...a, tab })),
     logIn: async (form) => finishAuth(await Auth.login(form)),
     signUp: async (form) => finishAuth(await Auth.signup(form)),

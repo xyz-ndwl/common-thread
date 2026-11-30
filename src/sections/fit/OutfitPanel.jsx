@@ -69,7 +69,7 @@ export default function OutfitPanel() {
         <p className="fr-note"><button type="button" onClick={() => openSize()}>Add your size</button> to see which size fits you.</p>
       )}
       <p className="fr-total"><span>Outfit total</span><b>{peso(total)}</b></p>
-      <button type="button" className="fr-add" id="addOutfit" onClick={addOutfit}>Add outfit to bag</button>
+      <button type="button" className="fr-add" onClick={addOutfit}>Add outfit to bag</button>
     </aside>
   );
 }
