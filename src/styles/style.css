@@ -462,7 +462,17 @@ body.no-scroll { overflow: hidden; }
 .qty button:hover { background: var(--mist); }
 .qty span { min-width: 26px; text-align: center; font: 500 12px var(--mono); }
 .bag-side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; }
-.bag-empty { display: grid; gap: 18px; justify-items: start; padding: 32px 0; font-size: 14px; }
+.bag-empty { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 40px 8px; text-align: center; }
+.be-icon { width: 64px; height: 64px; display: grid; place-items: center; border: 1.5px solid var(--ink); margin-bottom: 20px; }
+.be-icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.be-title { font-family: var(--display); font-weight: 900; font-stretch: 105%; font-size: 24px; line-height: 1; text-transform: uppercase; }
+.be-text { max-width: 30ch; margin: 10px 0 22px; font-size: 14px; line-height: 1.5; color: var(--mute); }
+.bag-empty .btn { width: 100%; max-width: 300px; }
+.be-cats { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 300px; margin-top: 8px; border: 1px solid var(--line); }
+.be-cats a { padding: 12px 0; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.15s, color 0.15s; }
+.be-cats a + a { border-left: 1px solid var(--line); }
+.be-cats a:hover { background: var(--ink); color: #fff; }
+.drawer-foot[hidden] { display: none; }
 .drawer-foot { padding: 16px 24px 24px; border-top: 1px solid var(--line); }
 .drawer-foot .fit-total { margin-top: 0; }
 .drawer-note { font-size: 11px; color: var(--mute); margin-top: 10px; text-align: center; }
@@ -1225,7 +1235,7 @@ html { scroll-padding-top: 72px; }
 
 .card-sizes { align-items: center; }
 .card-cart {
-  flex: none; margin-left: auto; width: 38px; height: 24px; display: grid; place-items: center;
+  flex: none; margin-left: auto; width: 44px; height: 26px; display: grid; place-items: center; border-radius: 999px;
   border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer;
   transition: background 0.2s, color 0.2s;
 }
@@ -1477,3 +1487,4 @@ html { scroll-padding-top: 72px; }
   .wheel.is-words .wheel-item { font-size: 12.5px; }
   .wheel-label { padding-right: 4px; }
 }
+.icon-btn .bag-count { border-radius: 999px; }

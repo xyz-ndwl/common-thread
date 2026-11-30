@@ -4,7 +4,7 @@ import { FREE_SHIP, useShop } from "../context/ShopContext.jsx";
 import { CloseIcon } from "./Icons.jsx";
 
 export default function BagDrawer() {
-  const { user, bag, bagOpen, setBagOpen, changeQty, removeLine, checkout } = useShop();
+  const { user, bag, bagOpen, setBagOpen, changeQty, removeLine, checkout, setShopTab } = useShop();
   const closeBtn = useRef(null);
   const count = bag.reduce((n, i) => n + i.qty, 0);
   const subtotal = bag.reduce((sum, i) => sum + findProduct(i.id).price * i.qty, 0);
@@ -58,12 +58,21 @@ export default function BagDrawer() {
             })
           ) : (
             <li className="bag-empty">
-              <p>Your bag is empty.</p>
-              <a href="#products" className="btn btn-solid" onClick={() => setBagOpen(false)}>Start shopping</a>
+              <span className="be-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+              </span>
+              <p className="be-title">Your bag is empty</p>
+              <p className="be-text">Add a few basics. Pick your size once and every piece shows the one that fits.</p>
+              <a href="#products" className="btn btn-solid btn-block" onClick={() => { setShopTab("new"); setBagOpen(false); }}>Shop new arrivals</a>
+              <div className="be-cats">
+                {[["top", "Tops"], ["bottom", "Bottoms"], ["outerwear", "Outerwear"]].map(([key, label]) => (
+                  <a key={key} href="#products" onClick={() => { setShopTab(key); setBagOpen(false); }}>{label}</a>
+                ))}
+              </div>
             </li>
           )}
         </ul>
-        <div className="drawer-foot">
+        <div className="drawer-foot" hidden={count === 0}>
           <div className="fit-total"><span>Subtotal</span><b>{peso(subtotal)}</b></div>
           <button type="button" className="btn btn-solid btn-block" disabled={count === 0} onClick={checkout}>
             {user ? "Checkout" : "Log in to checkout"}
