@@ -1,4 +1,4 @@
-import { OUTFITS, findProduct, peso, thumbFor } from "../../data/products.js";
+import { OUTFITS, findProduct, has3d, peso, thumbFor } from "../../data/products.js";
 import { useFit } from "../../context/FitContext.jsx";
 import { useShop } from "../../context/ShopContext.jsx";
 
@@ -27,7 +27,7 @@ function PieceRow({ piece }) {
 }
 
 export default function OutfitPanel() {
-  const { outfit, measures, selectOutfit, sizeFor, openSize } = useFit();
+  const { body, outfit, measures, selectOutfit, sizeFor, openSize } = useFit();
   const { addToBag, toast } = useShop();
   const pieces = outfit ? outfit.pieces.map((x) => ({ ...x, p: findProduct(x.id) })) : [];
   const total = pieces.reduce((n, x) => n + x.p.price, 0);
@@ -43,10 +43,15 @@ export default function OutfitPanel() {
       <h3 className="fit-title">Pick <br />a look</h3>
 
       <div className="look-grid" role="group" aria-label="Looks">
-        {OUTFITS.map((o) => {
+        {OUTFITS.map((o, i) => {
           const on = o.id === outfit?.id;
+          const in3d = has3d(o, body.type);
           return (
             <button key={o.id} type="button" className={`look${on ? " is-on" : ""}`} aria-pressed={on} onClick={() => selectOutfit(o.id)}>
+              <span className="look-meta">
+                <span className="look-num">{String(i + 1).padStart(2, "0")}</span>
+                {in3d && <span className="look-3d">3D</span>}
+              </span>
               <span className="look-thumbs" aria-hidden="true">
                 {o.pieces.map((x) => <img key={x.id} src={thumbFor(findProduct(x.id), x.color)} alt="" />)}
               </span>

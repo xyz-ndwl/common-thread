@@ -89,7 +89,11 @@ test("outfits: each look has one top or outerwear and one bottom in real colors"
   for (const o of OUTFITS) {
     assert.ok(!ids.has(o.id), `duplicate look ${o.id}`);
     ids.add(o.id);
-    assert.ok(o.model3d.fem.endsWith(`${o.id}-women.glb`) && o.model3d.masc.endsWith(`${o.id}-men.glb`), o.id);
+    for (const fit of o.fits) {
+      const file = o.model3d[fit];
+      assert.ok(file.endsWith(`${o.id}-${fit === "fem" ? "women" : "men"}.glb`), `${o.id} ${fit}`);
+      assert.ok(existsSync(`public/${file}`), `missing ${file}`);
+    }
     const cats = o.pieces.map((x) => {
       const p = findProduct(x.id);
       assert.ok(p, `${o.id}: no product ${x.id}`);

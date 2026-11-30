@@ -11,21 +11,14 @@ export const FIELDS = [
   { key: "bust", label: "Bust / chest", unit: "cm", min: 65, max: 160, optional: true },
 ];
 
-export const BUILDS = [
-  { value: "slim", label: "Slim", factor: 0.94 },
-  { value: "regular", label: "Regular", factor: 1 },
-  { value: "broad", label: "Broad", factor: 1.07 },
-];
-
-export const DEFAULT_BODY = { type: "masc", height: null, weight: null, bust: null, build: "regular" };
+export const DEFAULT_BODY = { type: "masc", height: null, weight: null, bust: null };
 
 function initialState() {
   const state = { body: { ...DEFAULT_BODY }, outfitId: null, manualSize: {}, failed3d: [], sizeOpen: false };
   const saved = read(FIT_KEY, null);
   if (saved?.body) {
-    const { height, weight, bust, build } = saved.body;
+    const { height, weight, bust } = saved.body;
     state.body = { ...state.body, height: height ?? null, weight: weight ?? null, bust: bust ?? null };
-    if (BUILDS.some((b) => b.value === build)) state.body.build = build;
   }
   if (saved?.manualSize) state.manualSize = saved.manualSize;
   return state;
@@ -53,12 +46,10 @@ function reducer(state, action) {
 function measuresFor(body) {
   if (!body.height || !body.weight) return null;
   const est = estimate(body.type === "fem" ? "fem" : "masc", body.height, body.weight);
-  const factor = BUILDS.find((b) => b.value === body.build)?.factor ?? 1;
-  const estChest = Math.round(est.chest * factor);
   return {
     type: body.type, height: body.height, weight: body.weight,
-    chest: body.bust || estChest, waist: est.waist, hips: est.hips,
-    bustEstimated: !body.bust, estChest, build: body.build,
+    chest: body.bust || est.chest, waist: est.waist, hips: est.hips,
+    bustEstimated: !body.bust, estChest: est.chest,
   };
 }
 

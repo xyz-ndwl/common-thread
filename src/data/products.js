@@ -218,15 +218,19 @@ export const srcSetOf = (c) => `${c.small} 500w, ${c.photo} 1000w`;
 
 export const OUTFITS = [
   { id: "look-game-day", name: "Game Day", pieces: [{ id: "football-jersey", color: "Black" }, { id: "black-cargo", color: "Black" }] },
-  { id: "look-off-duty", name: "Off Duty", pieces: [{ id: "football-jersey", color: "Black" }, { id: "wide-jeans", color: "Light Blue" }] },
+  { id: "look-off-duty", name: "Off Duty", fits: ["masc"], pieces: [{ id: "football-jersey", color: "Black" }, { id: "wide-jeans", color: "Light Blue" }] },
   { id: "look-after-dark", name: "After Dark", pieces: [{ id: "graphic-longsleeve", color: "White" }, { id: "wide-jeans", color: "Washed Black" }] },
-  { id: "look-mono", name: "Mono", pieces: [{ id: "graphic-longsleeve", color: "White" }, { id: "black-cargo", color: "Black" }] },
-  { id: "look-pit-lane", name: "Pit Lane", extra: "plain white tee", pieces: [{ id: "racing-varsity", color: "Black" }, { id: "wide-jeans", color: "Light Blue" }] },
+  { id: "look-mono", name: "Mono", fits: ["masc"], pieces: [{ id: "graphic-longsleeve", color: "White" }, { id: "black-cargo", color: "Black" }] },
+  { id: "look-pit-lane", name: "Pit Lane", fits: ["masc"], extra: "plain white tee", pieces: [{ id: "racing-varsity", color: "Black" }, { id: "wide-jeans", color: "Light Blue" }] },
   { id: "look-finish-line", name: "Finish Line", extra: "plain white tee", pieces: [{ id: "racing-varsity", color: "Black" }, { id: "wide-jeans", color: "Washed Black" }] },
 ];
-for (const o of OUTFITS) o.model3d = glb(o.id);
+for (const o of OUTFITS) {
+  o.fits ??= [];
+  const all = glb(o.id);
+  o.model3d = Object.fromEntries(o.fits.map((f) => [f, all[f]]));
+}
+export const has3d = (o, type) => !!o?.model3d[type];
 export const findOutfit = (id) => OUTFITS.find((o) => o.id === id);
 export const outfitWith = (id, color) => OUTFITS.find((o) => o.pieces.some((x) => x.id === id && x.color === color)) || null;
 
-export const photoFor = (p, colorName) => p.colors?.find((c) => c.name === colorName)?.photo || p.cardSrc;
 export const thumbFor = (p, colorName) => p.colors?.find((c) => c.name === colorName)?.small || p.thumbSrc;

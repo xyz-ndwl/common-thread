@@ -1,7 +1,7 @@
 import Stage from "./Stage.jsx";
 import OutfitPanel from "./OutfitPanel.jsx";
 
-export default function SizeFinder() {
+export default function FittingRoom() {
   return (
     <section className="fit" id="fit">
       <div className="fit-inner">

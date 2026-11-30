@@ -1328,3 +1328,38 @@ html { scroll-padding-top: 72px; }
 @media (max-width: 760px) {
   .lb-panel img, .lb-panel:hover img { transform: skewX(6deg) scale(1.15) translateY(6.5%); }
 }
+
+.fit .stage-3d { background: radial-gradient(ellipse 70% 60% at 50% 42%, #ffffff 0%, #f1f0ec 55%, #e2e0da 100%); overflow: hidden; }
+.stage-word {
+  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); z-index: 0; width: 100%; text-align: center;
+  font-family: var(--display); font-weight: 900; font-stretch: 75%; font-size: clamp(70px, 15.5cqw, 210px); line-height: 0.85; text-transform: uppercase; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(17, 17, 18, 0.1); pointer-events: none; user-select: none;
+}
+.fit #viewer3d { z-index: 1; }
+.stage-top { position: absolute; top: 14px; left: 14px; right: 14px; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.stage-fit { display: grid; grid-template-columns: 1fr 1fr; background: #fff; box-shadow: 0 6px 20px -12px rgba(0, 0, 0, 0.4); }
+.stage-fit button { height: 32px; padding: 0 14px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); transition: background 0.15s, color 0.15s; }
+.stage-fit button.is-on { background: var(--ink); color: #fff; }
+.stage-badge { padding: 7px 10px; background: rgba(255, 255, 255, 0.9); font: 500 10.5px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); }
+.stage-badge.is-3d { background: var(--ink); color: #fff; }
+.stage-nav {
+  position: absolute; top: 50%; z-index: 4; width: 40px; height: 40px; margin-top: -20px; display: grid; place-items: center;
+  background: #fff; border: 1px solid var(--line); color: var(--ink); cursor: pointer; transition: background 0.15s, color 0.15s;
+}
+.stage-nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.stage-nav:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.stage-nav.is-prev { left: 14px; }
+.stage-nav.is-next { right: 14px; }
+.fit .stage-soon { top: 62px; z-index: 4; }
+.stage-soon button { justify-self: center; margin-top: 6px; padding: 6px 12px; background: var(--ink); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.fit .stage-info { z-index: 4; }
+
+.look-meta { display: flex; align-items: center; justify-content: space-between; }
+.look-num { font: 500 10px var(--mono); color: var(--mute); }
+.look-3d { padding: 1px 5px; background: var(--ink); color: #fff; font: 700 9.5px var(--body); letter-spacing: 0.08em; }
+.look.is-on .look-num { color: var(--ink); }
+@media (max-width: 760px) {
+  .stage-fit button { height: 30px; padding: 0 10px; }
+  .stage-badge { display: none; }
+  .stage-nav { width: 34px; height: 34px; margin-top: -17px; }
+}
