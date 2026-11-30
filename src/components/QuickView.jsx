@@ -12,12 +12,13 @@ const CHART = {
 
 function Body({ p, startColor, close }) {
   const { addToBag, toast } = useShop();
-  const { selectOutfit, sizeFor } = useFit();
+  const { selectOutfit, sizeFor, recFor, verdictFor, openSize } = useFit();
   const [colorIdx, setColorIdx] = useState(Math.max(0, p.colors.findIndex((c) => c.name === startColor)));
   const color = p.colors[colorIdx];
-  const mine = sizeFor(p);
+  const mine = recFor(p);
   const [picked, setPicked] = useState(null);
-  const size = picked || mine;
+  const size = picked || sizeFor(p);
+  const fit = verdictFor(p, size);
   const sizes = Object.keys(p.sizes);
 
   const look = outfitWith(p.id, color.name);
@@ -26,6 +27,7 @@ function Body({ p, startColor, close }) {
     close();
     document.getElementById("fit")?.scrollIntoView({ behavior: "smooth" });
   }
+  const addSize = openSize;
   function add() {
     if (!size) return toast("Pick your size first.");
     addToBag([{ id: p.id, size, color: color.name }], `${p.name}, ${color.name} (${size}) added to bag`);
@@ -51,16 +53,24 @@ function Body({ p, startColor, close }) {
           ))}
         </div>
 
-        <p className="qv-label">Size {mine && <span className="qv-mine">Suggested for you: <b>{mine}</b></span>}</p>
+        {mine ? (
+          <div className="qv-you">
+            <p>Your size: <b>{mine}</b></p>
+            {fit && <p className="qv-fit"><span className={`badge badge-${fit.key}`}>{fit.label}</span> {size !== mine && <>In {size}: </>}{fit.note}</p>}
+          </div>
+        ) : (
+          <div className="qv-you is-empty">
+            <p>Want your size for this piece?</p>
+            <button type="button" className="qv-link" onClick={addSize}>Add your size →</button>
+          </div>
+        )}
+        <p className="qv-label">Size</p>
         <div className="card-sizes qv-sizes" role="group" aria-label="Sizes">
           {sizes.map((s) => (
             <button key={s} type="button" className={`${s === size ? "is-on" : ""}${s === mine ? " is-mine" : ""}`.trim() || undefined}
               aria-pressed={s === size} onClick={() => setPicked(s === picked ? null : s)}>{s}</button>
           ))}
         </div>
-        {!mine && (
-          <button type="button" className="qv-link" onClick={toFit}>Not sure? Find your size →</button>
-        )}
 
         <div className="qv-actions">
           <button type="button" className="btn btn-solid btn-block" onClick={add}>
@@ -72,8 +82,9 @@ function Body({ p, startColor, close }) {
         <h3>Details</h3>
         <ul className="qv-features">{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
 
-        <h3>Size chart <small>cm</small></h3>
-        <div className="table-wrap">
+        <details className="qv-chart-wrap">
+          <summary>See size chart <small>cm</small></summary>
+          <div className="table-wrap">
           <table className="qv-chart">
             <thead><tr><th scope="col">Size</th>{CHART[p.category].map(([, label]) => <th key={label} scope="col">{label}</th>)}</tr></thead>
             <tbody>
@@ -85,7 +96,8 @@ function Body({ p, startColor, close }) {
               ))}
             </tbody>
           </table>
-        </div>
+          </div>
+        </details>
       </div>
     </div>
   );

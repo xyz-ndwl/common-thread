@@ -4,6 +4,7 @@ import { useFit } from "../context/FitContext.jsx";
 import { useShop } from "../context/ShopContext.jsx";
 import { BRAND } from "../brand.js";
 import { CartAddIcon } from "../components/Icons.jsx";
+import SizeBar from "./SizeBar.jsx";
 
 function ProductCard({ p }) {
   const { selectOutfit, sizeFor } = useFit();
@@ -122,6 +123,7 @@ export default function Shop() {
           })}
         </div>
       </div>
+      <SizeBar />
       <div className={`product-grid shop-grid${switched.current ? " is-switched" : ""}`} id="shopGrid" role="tabpanel" key={shopTab}>
         {items.map((p) => <ProductCard key={p.id} p={p} />)}
       </div>

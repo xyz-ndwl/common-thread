@@ -9,6 +9,7 @@ import BagDrawer from "./components/BagDrawer.jsx";
 import AuthDialog from "./components/AuthDialog.jsx";
 import InfoDialog from "./components/InfoDialog.jsx";
 import QuickView from "./components/QuickView.jsx";
+import SizeDialog from "./components/SizeDialog.jsx";
 import Toast from "./components/Toast.jsx";
 
 import Hero from "./sections/Hero.jsx";
@@ -88,6 +89,7 @@ export default function App() {
       <AuthDialog />
       <InfoDialog />
       <QuickView />
+      <SizeDialog />
       <Toast />
     </>
   );

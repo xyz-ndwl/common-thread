@@ -1,4 +1,5 @@
 import { BRAND } from "../brand.js";
+import { useFit } from "../context/FitContext.jsx";
 
 const FEATURES = [
   {
@@ -19,6 +20,7 @@ const FEATURES = [
 ];
 
 export default function Hero() {
+  const { measures, openSize } = useFit();
   return (
     <section className="sh">
       <img className="sh-bg" src="assets/photos/models/hero.webp" alt={`${BRAND.name} model in a black tee and wide-leg pants`} width="1675" height="939" fetchpriority="high" />
@@ -47,7 +49,14 @@ export default function Hero() {
 
         <div className="sh-cta">
           <a href="#shop" className="sh-btn">Shop now <span aria-hidden="true">→</span></a>
-          <a href="#fit" className="sh-link">Try it on</a>
+          <button type="button" className={`sh-size${measures ? " is-set" : ""}`} onClick={openSize}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v6H3z" /><path d="M7 9v3M11 9v4M15 9v3M19 9v4" /></svg>
+            {measures ? (
+              <span>Your size <b>{measures.height} cm · {measures.weight} kg</b><i>Edit</i></span>
+            ) : (
+              <span>Add your size</span>
+            )}
+          </button>
         </div>
       </div>
 

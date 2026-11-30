@@ -1,4 +1,3 @@
-import Measurements from "./Measurements.jsx";
 import Stage from "./Stage.jsx";
 import OutfitPanel from "./OutfitPanel.jsx";
 
@@ -12,14 +11,13 @@ export default function SizeFinder() {
             <h2>Fitting room</h2>
           </div>
           <ol className="fit-steps" aria-label="How it works">
-            <li><b>01</b> Enter your size</li>
+            <li><b>01</b> Add your size</li>
             <li><b>02</b> Pick a look</li>
             <li><b>03</b> Try it on in 3D</li>
           </ol>
         </div>
 
-        <div className="fit-layout">
-          <Measurements />
+        <div className="fit-layout fit-two">
           <Stage />
           <OutfitPanel />
         </div>

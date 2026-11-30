@@ -1,6 +1,7 @@
 import { OUTFITS, findProduct, peso, thumbFor } from "../../data/products.js";
 import { useFit } from "../../context/FitContext.jsx";
 import { useShop } from "../../context/ShopContext.jsx";
+import { sizeSummary } from "../../components/SizeForm.jsx";
 
 function PieceRow({ piece }) {
   const { recFor, sizeFor, verdictFor, chooseSize } = useFit();
@@ -27,7 +28,7 @@ function PieceRow({ piece }) {
 }
 
 export default function OutfitPanel() {
-  const { outfit, measures, selectOutfit, sizeFor } = useFit();
+  const { body, outfit, measures, selectOutfit, sizeFor, openSize } = useFit();
   const { addToBag, toast } = useShop();
   const pieces = outfit ? outfit.pieces.map((x) => ({ ...x, p: findProduct(x.id) })) : [];
   const total = pieces.reduce((n, x) => n + x.p.price, 0);
@@ -40,7 +41,12 @@ export default function OutfitPanel() {
 
   return (
     <div className="fit-panel">
-      <p className="panel-step"><b>02</b> Your look</p>
+      <div className={`fit-you${measures ? "" : " is-empty"}`}>
+        <span className="fy-label">Your size</span>
+        <span className="fy-value">{measures ? sizeSummary(body, measures) : "Not set yet"}</span>
+        <button type="button" className="fy-btn" onClick={openSize}>{measures ? "Edit" : "Add your size"}</button>
+      </div>
+
       <h3 className="fit-title">Pick <br />a look</h3>
 
       <div className="look-grid" role="group" aria-label="Looks">
@@ -61,16 +67,18 @@ export default function OutfitPanel() {
         <p className="worn-note">Pick a look to try it on in 3D and get your size for every piece.</p>
       ) : (
         <>
-          {!measures && <p className="worn-note">Type your height and weight to get your sizes.</p>}
+          {!measures && <p className="worn-note">Add your size to see which size fits you in each piece.</p>}
           <ul className="look-pieces">{pieces.map((x) => <PieceRow key={x.id} piece={x} />)}</ul>
           {outfit.extra && <p className="look-extra">Also worn: {outfit.extra} (not sold separately).</p>}
-          <div className="fit-total"><span>Outfit total</span><b>{peso(total)}</b></div>
         </>
       )}
 
-      <button type="button" className="btn btn-solid btn-block" id="addOutfit" disabled={!outfit} onClick={addOutfit}>
-        Add outfit to bag
-      </button>
+      <div className="look-foot">
+        {outfit && <div className="fit-total"><span>Outfit total</span><b>{peso(total)}</b></div>}
+        <button type="button" className="btn btn-solid btn-block" id="addOutfit" disabled={!outfit} onClick={addOutfit}>
+          Add outfit to bag
+        </button>
+      </div>
     </div>
   );
 }
