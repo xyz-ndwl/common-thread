@@ -3,7 +3,7 @@ import { BRAND } from "../brand.js";
 const FEATURES = [
   {
     title: "Real sizes",
-    text: "Size Finder",
+    text: "Fitting room",
     icon: <><path d="M3 9h18v6H3z" /><path d="M7 9v3M11 9v4M15 9v3M19 9v4" /></>,
   },
   {
@@ -47,7 +47,7 @@ export default function Hero() {
 
         <div className="sh-cta">
           <a href="#shop" className="sh-btn">Shop now <span aria-hidden="true">→</span></a>
-          <a href="#fit" className="sh-link">Find your size</a>
+          <a href="#fit" className="sh-link">Try it on</a>
         </div>
       </div>
 

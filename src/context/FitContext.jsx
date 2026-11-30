@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useReducer } from "react";
-import { findProduct } from "../data/products.js";
+import { findOutfit } from "../data/products.js";
 import { estimate, recommend, verdict } from "../lib/fit.js";
 import { read, write } from "../lib/storage.js";
 
@@ -14,7 +14,7 @@ export const FIELDS = [
 export const DEFAULT_BODY = { type: "masc", height: null, weight: null, bust: null };
 
 function initialState() {
-  const state = { body: { ...DEFAULT_BODY }, selected: null, color: null, manualSize: {}, failed3d: [] };
+  const state = { body: { ...DEFAULT_BODY }, outfitId: null, manualSize: {}, failed3d: [] };
   const saved = read(FIT_KEY, null);
   if (saved?.body) {
     const { height, weight, bust } = saved.body;
@@ -30,8 +30,8 @@ function reducer(state, action) {
       return { ...state, body: { ...state.body, [action.key]: action.value }, manualSize: {} };
     case "clear":
       return { ...state, body: { ...DEFAULT_BODY, type: state.body.type }, manualSize: {} };
-    case "select":
-      return { ...state, selected: action.id, color: action.color || null };
+    case "outfit":
+      return { ...state, outfitId: action.id };
     case "size":
       return { ...state, manualSize: { ...state.manualSize, [action.id]: action.size } };
     case "failed3d":
@@ -57,31 +57,23 @@ export function FitProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, undefined, initialState);
 
   useEffect(() => {
-    const { body, selected, manualSize } = state;
-    write(FIT_KEY, { body, selected, manualSize });
+    const { body, manualSize } = state;
+    write(FIT_KEY, { body, manualSize });
   }, [state]);
 
   const value = useMemo(() => {
     const measures = measuresFor(state.body);
-    const product = state.selected ? findProduct(state.selected) : null;
-    const colorName = product ? state.color || product.color : null;
-    const sizes = product ? Object.keys(product.sizes) : [];
-    const oneSize = sizes.length === 1;
-    const rec = !product ? null : oneSize ? sizes[0] : measures && product.idealEase ? recommend(product, measures) : null;
-    const size = product ? state.manualSize[product.id] || rec : null;
-    const result = size && measures && !oneSize ? verdict(product, size, measures) : null;
+    const outfit = state.outfitId ? findOutfit(state.outfitId) : null;
 
-    const sizeFor = (p) => {
-      const s = Object.keys(p.sizes);
-      if (s.length === 1) return s[0];
-      return state.manualSize[p.id] || (measures && p.idealEase ? recommend(p, measures) : null);
-    };
+    const recFor = (p) => (measures && p.idealEase ? recommend(p, measures) : null);
+    const sizeFor = (p) => state.manualSize[p.id] || recFor(p);
+    const verdictFor = (p, size) => (size && measures ? verdict(p, size, measures) : null);
 
     return {
-      ...state, measures, product, colorName, sizes, oneSize, rec, size, result, sizeFor,
+      ...state, measures, outfit, recFor, sizeFor, verdictFor,
       setBody: (key, value) => dispatch({ type: "body", key, value }),
       clearBody: () => dispatch({ type: "clear" }),
-      select: (id, color) => dispatch({ type: "select", id, color }),
+      selectOutfit: (id) => dispatch({ type: "outfit", id }),
       chooseSize: (id, size) => dispatch({ type: "size", id, size }),
       markFailed3d: (url) => dispatch({ type: "failed3d", url }),
     };

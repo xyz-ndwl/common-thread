@@ -19,7 +19,7 @@ export default function Footer() {
         <h4>Shop</h4>
         <a href="#products">Shop all</a>
         <a href="#lookbook">Lookbook</a>
-        <a href="#fit">Size Finder</a>
+        <a href="#fit">Fitting room</a>
       </div>
       <div className="footer-col">
         <h4>Customer Care</h4>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { findProduct, peso } from "../data/products.js";
+import { findProduct, outfitWith, peso } from "../data/products.js";
 import { useShop } from "../context/ShopContext.jsx";
 import { useFit } from "../context/FitContext.jsx";
 import Modal from "./Modal.jsx";
@@ -12,7 +12,7 @@ const CHART = {
 
 function Body({ p, startColor, close }) {
   const { addToBag, toast } = useShop();
-  const { select, sizeFor } = useFit();
+  const { selectOutfit, sizeFor } = useFit();
   const [colorIdx, setColorIdx] = useState(Math.max(0, p.colors.findIndex((c) => c.name === startColor)));
   const color = p.colors[colorIdx];
   const mine = sizeFor(p);
@@ -20,8 +20,9 @@ function Body({ p, startColor, close }) {
   const size = picked || mine;
   const sizes = Object.keys(p.sizes);
 
+  const look = outfitWith(p.id, color.name);
   function toFit() {
-    select(p.id, color.name);
+    if (look) selectOutfit(look.id);
     close();
     document.getElementById("fit")?.scrollIntoView({ behavior: "smooth" });
   }
@@ -65,7 +66,7 @@ function Body({ p, startColor, close }) {
           <button type="button" className="btn btn-solid btn-block" onClick={add}>
             {size ? `Add to bag · ${size}` : "Add to bag"}
           </button>
-          {color.model3d && <button type="button" className="btn btn-block qv-3d" onClick={toFit}>View in 3D</button>}
+          {look && <button type="button" className="btn btn-block qv-3d" onClick={toFit}>Try it on in 3D</button>}
         </div>
 
         <h3>Details</h3>

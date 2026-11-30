@@ -143,7 +143,7 @@ export const PRODUCTS = [
     price: 2290,
     category: "bottom",
     colors: [
-      { name: "Black", hex: "#141414", photo: photo("cargo-black"), model3d: glb("black-cargo") },
+      { name: "Black", hex: "#141414", photo: photo("cargo-black") },
       { name: "Khaki", hex: "#b9a98a", photo: photo("cargo-khaki") },
     ],
     features: ["Side cargo pockets", "Wide leg", "Cotton twill"],
@@ -216,7 +216,17 @@ for (const p of PRODUCTS) {
 }
 export const srcSetOf = (c) => `${c.small} 500w, ${c.photo} 1000w`;
 
-export const modelFor = (p, colorName) => p.colors.find((c) => c.name === colorName)?.model3d || null;
+export const OUTFITS = [
+  { id: "look-game-day", name: "Game Day", pieces: [{ id: "football-jersey", color: "Black" }, { id: "black-cargo", color: "Black" }] },
+  { id: "look-off-duty", name: "Off Duty", pieces: [{ id: "football-jersey", color: "Black" }, { id: "wide-jeans", color: "Light Blue" }] },
+  { id: "look-after-dark", name: "After Dark", pieces: [{ id: "graphic-longsleeve", color: "White" }, { id: "wide-jeans", color: "Washed Black" }] },
+  { id: "look-mono", name: "Mono", pieces: [{ id: "graphic-longsleeve", color: "White" }, { id: "black-cargo", color: "Black" }] },
+  { id: "look-pit-lane", name: "Pit Lane", extra: "plain white tee", pieces: [{ id: "racing-varsity", color: "Black" }, { id: "wide-jeans", color: "Light Blue" }] },
+  { id: "look-finish-line", name: "Finish Line", extra: "plain white tee", pieces: [{ id: "racing-varsity", color: "Black" }, { id: "wide-jeans", color: "Washed Black" }] },
+];
+for (const o of OUTFITS) o.model3d = glb(o.id);
+export const findOutfit = (id) => OUTFITS.find((o) => o.id === id);
+export const outfitWith = (id, color) => OUTFITS.find((o) => o.pieces.some((x) => x.id === id && x.color === color)) || null;
 
 export const photoFor = (p, colorName) => p.colors?.find((c) => c.name === colorName)?.photo || p.cardSrc;
 export const thumbFor = (p, colorName) => p.colors?.find((c) => c.name === colorName)?.small || p.thumbSrc;

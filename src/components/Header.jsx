@@ -6,7 +6,7 @@ import { SearchIcon } from "./Icons.jsx";
 
 const LINKS = [
   { href: "#shop", label: "Shop", also: ["products"] },
-  { href: "#fit", label: "Size Finder" },
+  { href: "#fit", label: "Fitting Room" },
   { href: "#lookbook", label: "Lookbook" },
   { href: "#contact", label: "Contact" },
 ];

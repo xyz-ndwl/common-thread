@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { estimate, easeFor, recommend, verdict } from "../src/lib/fit.js";
-import { PRODUCTS, SHOP_TABS, inTab, findProduct } from "../src/data/products.js";
+import { PRODUCTS, SHOP_TABS, OUTFITS, inTab, findProduct, outfitWith } from "../src/data/products.js";
 
 const body = (type, height, weight) => ({ type, height, weight, ...estimate(type, height, weight) });
 const ORDER = ["S", "M", "L", "XL"];
@@ -82,4 +82,26 @@ test("shop tabs: every product is in All and in its own category", () => {
   assert.equal(count("top") + count("bottom") + count("outerwear"), PRODUCTS.length);
   assert.equal(count("new"), PRODUCTS.filter((p) => p.isNew).length);
   assert.equal(SHOP_TABS.length, 5);
+});
+
+test("outfits: each look has one top or outerwear and one bottom in real colors", () => {
+  const ids = new Set();
+  for (const o of OUTFITS) {
+    assert.ok(!ids.has(o.id), `duplicate look ${o.id}`);
+    ids.add(o.id);
+    assert.ok(o.model3d.fem.endsWith(`${o.id}-women.glb`) && o.model3d.masc.endsWith(`${o.id}-men.glb`), o.id);
+    const cats = o.pieces.map((x) => {
+      const p = findProduct(x.id);
+      assert.ok(p, `${o.id}: no product ${x.id}`);
+      assert.ok(p.colors.some((c) => c.name === x.color), `${o.id}: ${x.id} has no color ${x.color}`);
+      return p.category;
+    });
+    assert.equal(cats.filter((c) => c === "bottom").length, 1, `${o.id}: needs exactly one bottom`);
+    assert.equal(cats.filter((c) => c !== "bottom").length, 1, `${o.id}: needs exactly one top or outerwear`);
+  }
+});
+
+test("outfitWith: finds the look of every product in an outfit", () => {
+  for (const o of OUTFITS) for (const x of o.pieces) assert.ok(outfitWith(x.id, x.color), `${x.id} ${x.color}`);
+  assert.equal(outfitWith("boxy-tee", "Black"), null);
 });
