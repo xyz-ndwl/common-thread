@@ -20,7 +20,7 @@ A **mock online store for streetwear basics**, made for a portfolio. The brand i
 | **Details** | Barcodes, thin lines and square corners. |
 
 ## Page layout
-1. **Header:** logo, Shop, Fitting Room, Lookbook, Contact, search, account and bag
+1. **Header:** logo, Shop, Fitting Room, Lookbook, Contact, search and bag
 2. **Hero:** STREET / BASICS on the left and the model on the right. On phones, a full-screen photo with white text
 3. **Shop by category:** Tops, Bottoms and Outerwear
 4. **The Shop:** size form, tabs (All, New, Tops, Bottoms, Outerwear) and 11 products
@@ -28,6 +28,7 @@ A **mock online store for streetwear basics**, made for a portfolio. The brand i
 6. **Lookbook** (dark): slanted photos with a large "LOOKBOOK"
 7. **Why COMMON THREAD:** a statement and four promises
 8. **Contact** and **Footer** (with newsletter)
+9. **Checkout** (full screen): one-page guest form with the order on the right, then a receipt
 
 ## Products
 | Category | Products |

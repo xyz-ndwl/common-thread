@@ -15,7 +15,7 @@
 
 ![COMMON THREAD home page with the headline Street Basics](docs/screenshots/hero.webp)
 
-> COMMON THREAD is a fictional brand made for my portfolio. Accounts and checkout are demos, and nothing is for sale.
+> COMMON THREAD is a fictional brand made for my portfolio. Checkout is a demo: nothing is for sale and nothing is charged.
 
 ## About
 
@@ -29,7 +29,9 @@ It's hard to know how clothes will fit when you shop online. COMMON THREAD compa
 | **Recommended size** | Enter your measurements once and see your size on every product |
 | **Fit verdict** | Tight, regular, relaxed or oversized, with a short explanation |
 | **Shop** | 11 products, category tabs, color swatches, search and quick view |
-| **Guest bag** | Shop without an account; your bag moves to your account when you log in |
+| **Guest checkout** | One page, no account needed; shipping is based on your region |
+| **Order receipt** | Order number, estimated arrival and a printed receipt |
+| **Animations** | Sections animate as you scroll, and stay still if your device asks for reduced motion |
 | **Responsive** | Designed for desktop, tablet and phone |
 
 ## Screenshots
@@ -46,20 +48,26 @@ It's hard to know how clothes will fit when you shop online. COMMON THREAD compa
 |---|---|
 | ![Quick view of the Football Jersey 23](docs/screenshots/quick-view.webp) | ![Lookbook with six angled model photos](docs/screenshots/lookbook.webp) |
 
+### Checkout
+
+| Checkout | Order confirmed |
+|---|---|
+| ![One-page checkout with the region list open](docs/screenshots/checkout.webp) | ![Order confirmed page with a printed receipt](docs/screenshots/order-confirmed.webp) |
+
 ### Mobile
 
-| Home | Shop | Fitting Room |
-|---|---|---|
-| <img src="docs/screenshots/mobile-hero.webp" width="260" alt="Home page on a phone"> | <img src="docs/screenshots/mobile-shop.webp" width="260" alt="Shop on a phone"> | <img src="docs/screenshots/mobile-fitting-room.webp" width="260" alt="Fitting Room on a phone"> |
+| Home | Shop | Fitting Room | Checkout |
+|---|---|---|---|
+| <img src="docs/screenshots/mobile-hero.webp" width="200" alt="Home page on a phone"> | <img src="docs/screenshots/mobile-shop.webp" width="200" alt="Shop on a phone"> | <img src="docs/screenshots/mobile-fitting-room.webp" width="200" alt="Fitting Room on a phone"> | <img src="docs/screenshots/mobile-checkout.webp" width="200" alt="Checkout on a phone"> |
 
 ## Built with
 
 - **React 18** and **Vite 6** for the interface and build
 - **Three.js** for the 3D viewer, loaded only when there is a model to show
 - **Plain CSS**, split into one file per section
-- **React Context** for the bag, account and fitting state
-- **localStorage** to remember the bag, measurements and demo account
-- **Node test runner** for the sizing logic and product data
+- **React Context** for the bag, checkout and fitting state
+- **localStorage** to remember the bag and measurements
+- **Node test runner** for the sizing logic, checkout and product data
 
 ## Getting started
 
@@ -107,14 +115,14 @@ For bottoms, the waist and length are also checked. A waist that is too small co
 ```
 src/
   data/products.js    products, prices, measurements and outfits
-  context/            bag, account and fitting state
-  lib/                sizing logic, 3D viewer, demo login, storage
+  context/            bag, checkout and fitting state
+  lib/                sizing logic, checkout, 3D viewer, storage
   hooks/              scroll reveal, active menu link, anchor scrolling
-  components/         header, footer, bag, dialogs, quick view, size form
+  components/         header, footer, bag, checkout, dialogs, quick view, size form
   sections/           Hero, Categories, Shop, Lookbook, Why, Contact
     fit/              Fitting Room
-  styles/             one CSS file per section
-tests/                sizing and product data tests
+  styles/             one CSS file per section, plus motion.css for animations
+tests/                sizing, checkout and product data tests
 public/assets/        photos and 3D models
 ```
 
@@ -159,13 +167,13 @@ The viewer scales and centers the model automatically.
 
 - Name, tagline, email and Instagram: `src/brand.js`
 - Colors: the top of `src/styles/base.css`
-- Free shipping amount: `FREE_SHIP` in `src/context/ShopContext.jsx`
+- Free shipping amount and shipping fees: `FREE_SHIP` and `REGIONS` in `src/lib/checkout.js`
 
 </details>
 
-## About the demo login
+## About the demo checkout
 
-There is no server. Accounts are saved only in your browser, and passwords are hashed before they are stored. This is fine for a demo, but not for a real store, so don't use a real password.
+There is no server and no real payment. The checkout form is not sent or saved anywhere, so you can use made-up details. The payment code is only a drawing and can't be scanned.
 
 ---
 
