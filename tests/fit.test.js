@@ -1,3 +1,4 @@
+// Tests for the fit engine and product data. Run: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
@@ -89,6 +90,7 @@ test("outfits: each look has one top or outerwear and one bottom in real colors"
   for (const o of OUTFITS) {
     assert.ok(!ids.has(o.id), `duplicate look ${o.id}`);
     ids.add(o.id);
+    // every fit listed in `fits` has a real .glb file
     for (const fit of o.fits) {
       const file = o.model3d[fit];
       assert.ok(file.endsWith(`${o.id}-${fit === "fem" ? "women" : "men"}.glb`), `${o.id} ${fit}`);

@@ -1,3 +1,8 @@
+/* =========================================================
+   HEADER: logo, menu, icons
+   ========================================================= */
+
+/* Transparent over the hero, white on scroll. Edges line up with the content of each section (--pad). */
 .site-header {
   position: fixed;
   top: 0;
@@ -21,6 +26,7 @@
 }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
+/* Logo (also used in the footer) */
 .logo {
   display: inline-flex;
   align-items: center;
@@ -35,6 +41,7 @@
 .logo-mark { width: 1.25em; height: 1.2em; fill: currentColor; flex: none; }
 .site-header .logo { font-stretch: 82%; letter-spacing: 0.03em; }
 
+/* Menu */
 .nav { display: flex; gap: clamp(28px, 5vw, 84px); }
 .nav a { position: relative; padding: 8px 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
 .nav a::after {
@@ -49,8 +56,9 @@
   transform-origin: left;
   transition: transform 0.25s;
 }
-.nav a:hover::after, .nav a.is-active::after { transform: scaleX(1); }
+.nav a:hover::after, .nav a.is-active::after { transform: scaleX(1); } /* is-active: the section on screen */
 
+/* Icons */
 .header-actions { display: flex; align-items: center; gap: clamp(14px, 1.9vw, 30px); }
 .icon-btn { width: 36px; height: 36px; display: grid; place-items: center; position: relative; }
 .icon-btn svg {
@@ -90,6 +98,7 @@
 }
 .account-initials[hidden] { display: none; }
 
+/* Tablet and phone: "☰" menu */
 @media (max-width: 1024px) {
   .menu-btn { display: grid; }
   .nav {
@@ -120,6 +129,7 @@
   .header-actions { gap: 6px; }
 }
 
+/* Very small phones: the name takes two lines */
 @media (max-width: 360px) {
   .site-header .logo span { white-space: normal; width: min-content; line-height: 0.95; }
   .site-header .logo-mark { width: 1.9em; height: 1.9em; }

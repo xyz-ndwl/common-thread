@@ -1,22 +1,29 @@
+/* =========================================================
+   BASE: palette, reset and reveal animation
+   ========================================================= */
+
+/* Palette: soft black and white. Only the clothes have color.
+     Change colors here. Only transparent (rgba) values and the hero and studio gradients are separate. */
 :root {
-  --ink: #1a1a1a;
-  --dark: #1f1f1f;
-  --ink-deep: #161616;
-  --ink-soft: #444444;
-  --paper: #ffffff;
-  --mist: #f4f4f4;
+  --ink: #1a1a1a; /* charcoal: text, buttons (not pure black) */
+  --dark: #1f1f1f; /* dark sections */
+  --ink-deep: #161616; /* studio edges */
+  --ink-soft: #444444; /* studio light */
+  --paper: #ffffff; /* page background, and text on dark */
+  --mist: #f4f4f4; /* card, form, footer */
   --stone: #e4e4e4;
   --line: #dedede;
-  --edge: #999999;
-  --mute: #5e5e5e;
-  --signal: #3d3d3d;
-  --error: #a1251b;
+  --edge: #999999; /* darker lines */
+  --mute: #5e5e5e; /* secondary text */
+  --signal: #3d3d3d; /* button hover */
+  --error: #a1251b; /* errors and warnings only */
   --display: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
   --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
   --pad: clamp(20px, 5vw, 110px);
   --street-bg: #e8e8e8;
   --street-grey: #808080;
+  /* fine noise for a concrete/paper look */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -46,6 +53,7 @@ ul { padding: 0; list-style: none; }
   html { scroll-padding-top: 64px; }
 }
 
+/* Sections appear on scroll (useReveal.js adds data-reveal) */
 .anim [data-reveal] {
   opacity: 0;
   transform: translateY(34px);

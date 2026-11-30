@@ -1,3 +1,9 @@
+/* =========================================================
+   QUICK VIEW
+   ========================================================= */
+
+/* Header with the name (left) and X (right), sticky at the top.
+   The photo on the left sticks below the header; the details on the right scroll. */
 .quick { width: min(940px, calc(100% - 32px)); max-height: 90vh; --qv-head: 62px; }
 .quick .info-head {
   position: sticky;
@@ -64,6 +70,7 @@
 .qv-3d:hover { background: var(--ink); color: var(--paper); }
 .qv-features { margin: 0; padding-left: 18px; list-style: square; font-size: 14px; line-height: 1.7; }
 
+/* Size chart: collapsed, with + / - on the right */
 .qv-chart-wrap { border-bottom: 1px solid var(--line); }
 .qv-chart-wrap summary {
   display: flex;

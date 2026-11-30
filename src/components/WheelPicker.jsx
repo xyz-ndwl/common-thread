@@ -1,3 +1,16 @@
+/* =========================================================
+   WHEEL PICKER — pick a number by scrolling up and down (like on a phone).
+   - Mouse wheel / trackpad / swipe: scroll the list; the centered item is selected.
+   - Arrow buttons and ArrowUp / ArrowDown keys: one step.
+   - Always within min and max, so there are no invalid values.
+   Props:
+     value      : selected number, or null (none yet)
+     min, max   : range
+     rest       : centered number before a value is picked (shown faded)
+     emptyLabel : when set: the first item, meaning "none" (e.g. "Auto")
+     onChange   : (number | null) => void
+     row        : height of each number (px); one number is visible per row
+   ========================================================= */
 import { useEffect, useMemo, useRef } from "react";
 
 export default function WheelPicker({ value, min, max, rest, emptyLabel, unit, label, onChange, row: ROW = 46 }) {
@@ -8,16 +21,17 @@ export default function WheelPicker({ value, min, max, rest, emptyLabel, unit, l
   }, [min, max, emptyLabel]);
 
   const box = useRef(null);
-  const userMoved = useRef(false);
+  const userMoved = useRef(false); // whether the scroll came from the user (not from code)
   const settle = useRef(0);
 
   const indexOf = (v) => {
     if (v == null) return emptyLabel ? 0 : list.indexOf(rest);
     return Math.max(0, list.indexOf(v));
   };
-  const shown = value == null && !emptyLabel ? rest : value;
+  const shown = value == null && !emptyLabel ? rest : value; // the centered item
   const unset = value == null && !emptyLabel;
 
+  // When the value changes from outside (e.g. Clear, or switching Women/Men), move the list
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -26,7 +40,7 @@ export default function WheelPicker({ value, min, max, rest, emptyLabel, unit, l
       userMoved.current = false;
       el.scrollTop = top;
     }
-  }, [value, list, rest]);
+  }, [value, list, rest]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function commitFromScroll() {
     const el = box.current;
@@ -37,12 +51,14 @@ export default function WheelPicker({ value, min, max, rest, emptyLabel, unit, l
   }
   function onScroll() {
     clearTimeout(settle.current);
-    settle.current = setTimeout(commitFromScroll, 110);
+    settle.current = setTimeout(commitFromScroll, 110); // wait for the scroll to stop
   }
   const markUser = () => { userMoved.current = true; };
 
   function step(dir) {
     const i = Math.min(list.length - 1, Math.max(0, indexOf(value) + dir));
+    // first press with nothing picked: select the centered item;
+    // down from "Auto": jump to the typical value (rest), not the minimum
     const v = unset || (value == null && emptyLabel && dir > 0 && rest != null) ? rest : list[i];
     onChange(v);
   }

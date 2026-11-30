@@ -1,5 +1,14 @@
+/* =========================================================
+   SIZE FORM: above The Shop
+   ========================================================= */
+
+/* Two rows
+   Top:    [■ YOUR SIZE + text ..................] [Women | Men]
+   Bottom: [HEIGHT 172 cm ▲▼] [WEIGHT 68 kg ▲▼] [CHEST Auto ▲▼] [SHOW MY SIZES →]
+   .sb-form uses "display: contents" so Women/Men and the wheels sit directly in the grid. */
 .size-bar { --bar: var(--mist); margin: 0 0 28px; scroll-margin-top: 96px; background: var(--bar); }
 
+/* same as the cards */
 .size-bar.is-open {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(200px, auto);
@@ -26,6 +35,7 @@
 .sb-form .seg button.is-on { background: var(--ink); color: var(--paper); }
 .sb-form .wheel:nth-child(2) { grid-area: w1; }
 
+/* child 1 = Women/Men */
 .sb-form .wheel:nth-child(3) { grid-area: w2; }
 .sb-form .wheel:nth-child(4) { grid-area: w3; }
 .sb-save {
@@ -49,6 +59,7 @@
 .sb-save span { margin-left: 8px; }
 .sb-save:hover { background: var(--signal); }
 
+/* Wheel: label above, large number below, ▲▼ on the right. Scroll up or down to change it. */
 .wheel {
   position: relative;
   display: grid;
@@ -95,6 +106,7 @@
 .wheel-step:hover { background: var(--ink); color: var(--paper); }
 .wheel:focus-within { box-shadow: inset 0 0 0 1.5px var(--ink); }
 
+/* Measurements set: one line */
 .size-bar.is-set { display: flex; align-items: stretch; justify-content: space-between; flex-wrap: wrap; }
 .sb-sum { display: flex; align-items: center; gap: 14px; padding: 12px 16px; font-size: 14px; }
 .sb-sum b { font-weight: 800; }
@@ -139,6 +151,7 @@
   .sb-links { width: 100%; }
   .sb-link { flex: 1; height: 42px; }
 }
+
 
 @media (max-width: 760px) {
 }

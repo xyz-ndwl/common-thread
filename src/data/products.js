@@ -1,11 +1,29 @@
+/* =========================================================
+   PRODUCTS
+   Edit the products here. Each product has:
+   - category : "top", "bottom" or "outerwear" (the Shop tabs)
+   - isNew    : true for new items (shows a "New" tag and appears in the New tab)
+   - colors   : each color has its own product photo (the first is the default).
+                `hex` is the swatch color; can be a gradient for two-tone pieces.
+   (3D is in OUTFITS below: each outfit is one .glb of a person wearing the top and bottom.)
+   - sizes    : garment measurements in cm
+                (tops/outerwear: chest = flat width, length; bottoms: waist, hip, length)
+   - idealEase: how much room the garment should have (cm). Used for the suggested size.
+   See README.md for step-by-step instructions.
+   Photo paths are inside the public/ folder (e.g. public/assets/photos/products/...).
+   ========================================================= */
+
 const photo = (name) => `assets/photos/products/${name}.webp`;
+// GLB files of an outfit: <name>-women.glb (Women) and <name>-men.glb (Men)
 const glb = (name) => ({ fem: `assets/models/clothes/${name}-women.glb`, masc: `assets/models/clothes/${name}-men.glb` });
+// Two-tone swatch (e.g. a raglan with contrast sleeves)
 const duo = (a, b) => `linear-gradient(135deg, ${a} 50%, ${b} 50%)`;
 
 const TOP_SIZES = (chest, length) =>
   Object.fromEntries(["S", "M", "L", "XL"].map((s, i) => [s, { chest: chest + i * 3, length: length + i * 2 }]));
 
 export const PRODUCTS = [
+  /* ---------- Tops ---------- */
   {
     id: "olive-hoodie",
     name: "Heavyweight Hoodie",
@@ -98,6 +116,7 @@ export const PRODUCTS = [
     sizes: TOP_SIZES(58, 68),
   },
 
+  /* ---------- Bottoms ---------- */
   {
     id: "wide-jeans",
     name: "Wide-Leg Jeans",
@@ -123,7 +142,7 @@ export const PRODUCTS = [
     price: 1790,
     category: "bottom",
     isNew: true,
-    shorts: true,
+    shorts: true, // no "cropped above the ankle" note
     colors: [
       { name: "Washed Black", hex: "#2b2b2d", photo: photo("jorts-black") },
       { name: "Light Blue", hex: "#9fb4c8", photo: photo("jorts-light-blue") },
@@ -174,6 +193,7 @@ export const PRODUCTS = [
     },
   },
 
+  /* ---------- Outerwear ---------- */
   {
     id: "racing-varsity",
     name: "Racing Varsity Jacket",
@@ -190,6 +210,7 @@ export const PRODUCTS = [
   },
 ];
 
+/* ---------- Shop tabs ---------- */
 export const SHOP_TABS = [
   { key: "all", label: "All" },
   { key: "new", label: "New" },
@@ -199,6 +220,8 @@ export const SHOP_TABS = [
 ];
 export const inTab = (p, tab) => tab === "all" || (tab === "new" ? p.isNew : p.category === tab);
 
+/* ---------- Base body ----------
+   Shown in 3D before an outfit is picked. One per fit (fem = Women, masc = Men). */
 export const BASE_MODELS = {
   fem: "assets/models/clothes/base-women.glb",
   masc: "assets/models/clothes/base-men.glb",
@@ -207,14 +230,25 @@ export const BASE_MODELS = {
 export const peso = (n) => "₱" + n.toLocaleString("en-PH");
 export const findProduct = (id) => PRODUCTS.find((p) => p.id === id);
 
+/* ---------- Photos ----------
+   Each product photo has two sizes: <name>.webp (1000px) and <name>-500.webp (500px).
+   500px is used for cards and thumbnails; 1000px for the quick view.
+   The first color's photo is the default. */
 const smallOf = (src) => src.replace(/\.webp$/, "-500.webp");
 for (const p of PRODUCTS) {
   for (const c of p.colors) c.small = smallOf(c.photo);
   p.color = p.colors[0].name;
   p.thumbSrc = p.colors[0].small;
 }
+// srcset for cards: let the browser pick the size
 export const srcSetOf = (c) => `${c.small} 500w, ${c.photo} 1000w`;
 
+/* ---------- Fitting Room: outfits with 3D ----------
+   Each outfit = one .glb per fit, a person wearing every piece:
+     public/assets/models/clothes/<id>-women.glb and <id>-men.glb (e.g. made with Tripo3D)
+   `pieces`: the products (id + color) sold with the outfit.
+   `extra` : worn in 3D but not for sale (e.g. a plain tee under the jacket).
+   `fits`  : which fits have a .glb ("masc" = Men, "fem" = Women). Add to this when a new file is ready. */
 export const OUTFITS = [
   { id: "look-game-day", name: "Game Day", pieces: [{ id: "football-jersey", color: "Black" }, { id: "black-cargo", color: "Black" }] },
   { id: "look-off-duty", name: "Off Duty", fits: ["masc"], pieces: [{ id: "football-jersey", color: "Black" }, { id: "wide-jeans", color: "Light Blue" }] },
@@ -226,10 +260,12 @@ export const OUTFITS = [
 for (const o of OUTFITS) {
   o.fits ??= [];
   const all = glb(o.id);
-  o.model3d = Object.fromEntries(o.fits.map((f) => [f, all[f]]));
+  o.model3d = Object.fromEntries(o.fits.map((f) => [f, all[f]])); // only the .glb files that exist
 }
+// Does the look have 3D for this fit?
 export const has3d = (o, type) => !!o?.model3d[type];
 export const findOutfit = (id) => OUTFITS.find((o) => o.id === id);
+// First outfit with this product and color (for "Try it on" in the Shop)
 export const outfitWith = (id, color) => OUTFITS.find((o) => o.pieces.some((x) => x.id === id && x.color === color)) || null;
 
 export const thumbFor = (p, colorName) => p.colors?.find((c) => c.name === colorName)?.small || p.thumbSrc;

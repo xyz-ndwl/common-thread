@@ -1,3 +1,4 @@
+/* Fitting Room left panel: ‹ 02 / 06 › and the look thumbnails */
 import { OUTFITS, findProduct, has3d, thumbFor } from "../../data/products.js";
 import { useFit } from "../../context/FitContext.jsx";
 
@@ -13,7 +14,7 @@ function Arrow({ dir, onClick }) {
 
 export default function LookPicker() {
   const { body, outfit, selectOutfit } = useFit();
-  const idx = OUTFITS.indexOf(outfit);
+  const idx = OUTFITS.indexOf(outfit); // -1 when nothing is selected
   const go = (dir) => {
     const from = idx < 0 && dir < 0 ? 0 : idx;
     selectOutfit(OUTFITS[(from + dir + OUTFITS.length) % OUTFITS.length].id);
@@ -30,7 +31,7 @@ export default function LookPicker() {
       <div className="fr-grid" role="group" aria-label="Looks">
         {OUTFITS.map((o) => {
           const on = o === outfit;
-          const in3d = has3d(o, body.type);
+          const in3d = has3d(o, body.type); // has 3D for the selected fit (Women / Men)
           return (
             <button key={o.id} type="button" className={`fr-look${on ? " is-on" : ""}`} aria-pressed={on} aria-label={`${o.name}${in3d ? ", in 3D" : ""}`} onClick={() => selectOutfit(o.id)}>
               <span className="fr-thumbs">

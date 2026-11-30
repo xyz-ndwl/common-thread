@@ -1,3 +1,9 @@
+/* =========================================================
+   FITTING ROOM — one full dark studio.
+   Left panel: title, Women / Men and looks (LookPicker). Center: 3D (Stage).
+   Right panel, same size as the left: pieces, sizes and total (OutfitPanel).
+   Measurements are entered above The Shop (SizeBar).
+   ========================================================= */
 import { useFit } from "../../context/FitContext.jsx";
 import Stage from "./Stage.jsx";
 import LookPicker from "./LookPicker.jsx";

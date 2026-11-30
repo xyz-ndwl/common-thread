@@ -1,3 +1,7 @@
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
 .footer {
   display: grid;
   grid-template-columns: 1.6fr 0.7fr 0.8fr 1.1fr;
@@ -28,6 +32,8 @@
   .footer { grid-template-columns: 1fr; }
 }
 
+/* Large COMMON THREAD: faint letters that move and darken when the cursor passes over them.
+   Scales with the length of the name (--n = number of letters, from Wordmark.jsx). */
 .footer-mark {
   grid-column: 1 / -1;
   margin: clamp(4px, 1.4vw, 20px) 0 0;
@@ -63,4 +69,5 @@
 
 .fm-letter.lit { color: var(--c); transition-duration: 0.12s; }
 
+/* Space between words in the large footer name */
 .fm-space { flex: 0 0 0.25em; }

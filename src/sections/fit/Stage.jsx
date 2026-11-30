@@ -1,3 +1,5 @@
+/* Fitting Room studio: the selected look in 3D (.glb), with its name in large type behind it.
+   Before a pick, or when the look has no .glb for this fit: the base body. */
 import { useState } from "react";
 import { BASE_MODELS, has3d } from "../../data/products.js";
 import { useFit } from "../../context/FitContext.jsx";
@@ -15,6 +17,7 @@ export default function Stage() {
   const showLook = ok(lookGlb);
   const url = showLook ? lookGlb : ok(base) ? base : null;
 
+  // No 3D for this fit: can it be shown on the other one?
   const other = body.type === "fem" ? "masc" : "fem";
   const pending = outfit && !showLook;
 

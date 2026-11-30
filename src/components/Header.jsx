@@ -5,6 +5,7 @@ import Logo from "./Logo.jsx";
 import { SearchIcon } from "./Icons.jsx";
 
 const LINKS = [
+  // `also`: other sections this link covers (the products below the categories)
   { href: "#shop", label: "Shop", also: ["products"] },
   { href: "#fit", label: "Fitting Room" },
   { href: "#lookbook", label: "Lookbook" },

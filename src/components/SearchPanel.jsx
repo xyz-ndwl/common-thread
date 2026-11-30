@@ -3,12 +3,13 @@ import { PRODUCTS, peso } from "../data/products.js";
 import { useShop } from "../context/ShopContext.jsx";
 import { SearchIcon } from "./Icons.jsx";
 
+// Scroll to the product in the Shop and highlight it
 function showProduct(id) {
   const el = document.querySelector(`#shopGrid [data-id="${id}"]`);
   if (!el) return;
   el.scrollIntoView({ behavior: "smooth", block: "center" });
   el.classList.remove("is-flash");
-  void el.offsetWidth;
+  void el.offsetWidth; // restart the animation
   el.classList.add("is-flash");
 }
 

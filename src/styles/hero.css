@@ -1,3 +1,9 @@
+/* =========================================================
+   HERO
+   ========================================================= */
+
+/* Full photo background */
+/* A light gradient on the left keeps the text readable */
 .sh {
   position: relative;
   overflow: hidden;
@@ -182,6 +188,7 @@
 
 .sh-features span { font-size: 11px; }
 
+/* "Find your size": one outlined box; goes to the size form above The Shop */
 .sh-size {
   display: inline-flex;
   align-items: center;

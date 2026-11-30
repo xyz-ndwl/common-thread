@@ -1,3 +1,7 @@
+/* =========================================================
+   APP — the whole page layout, from top to bottom.
+   Each section is in src/sections/, and smaller parts are in src/components/.
+   ========================================================= */
 import { useEffect } from "react";
 import { useShop } from "./context/ShopContext.jsx";
 import { useReveal } from "./hooks/useReveal.js";
@@ -24,6 +28,7 @@ export default function App() {
   const { closeSearch, setBagOpen } = useShop();
   useReveal();
 
+  // Esc: close the search and bag
   useEffect(() => {
     const onKey = (e) => {
       if (e.key !== "Escape") return;

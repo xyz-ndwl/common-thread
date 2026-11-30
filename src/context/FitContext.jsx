@@ -1,3 +1,8 @@
+/* =========================================================
+   FIT CONTEXT — everything about sizing and the Fitting Room:
+   measurements (height, weight, bust/chest), the selected outfit, and the size of each piece.
+   Saved in the browser, so it survives a refresh.
+   ========================================================= */
 import { createContext, useContext, useEffect, useMemo, useReducer } from "react";
 import { findOutfit } from "../data/products.js";
 import { estimate, recommend, verdict } from "../lib/fit.js";
@@ -5,6 +10,7 @@ import { read, write } from "../lib/storage.js";
 
 const FIT_KEY = "commonthread-fit";
 
+// Measurement fields. Bust/chest is optional: estimated when blank.
 export const FIELDS = [
   { key: "height", label: "Height", unit: "cm", min: 140, max: 210 },
   { key: "weight", label: "Weight", unit: "kg", min: 35, max: 160 },
@@ -14,6 +20,8 @@ export const FIELDS = [
 export const DEFAULT_BODY = { type: "masc", height: null, weight: null, bust: null };
 
 function initialState() {
+  // On every page load: Men, with no outfit selected, so the 3D shows the base body.
+  // Only the measurements (height, weight, bust) and chosen sizes are remembered.
   const state = { body: { ...DEFAULT_BODY }, outfitId: null, manualSize: {}, failed3d: [], sizeOpen: false };
   const saved = read(FIT_KEY, null);
   if (saved?.body) {
@@ -27,6 +35,7 @@ function initialState() {
 function reducer(state, action) {
   switch (action.type) {
     case "body":
+      // new measurements: reset every piece to its suggested size
       return { ...state, body: { ...state.body, [action.key]: action.value }, manualSize: {} };
     case "clear":
       return { ...state, body: { ...DEFAULT_BODY, type: state.body.type }, manualSize: {} };
@@ -43,6 +52,7 @@ function reducer(state, action) {
   }
 }
 
+// Full measurements for the fit engine. null when height or weight is missing.
 function measuresFor(body) {
   if (!body.height || !body.weight) return null;
   const est = estimate(body.type === "fem" ? "fem" : "masc", body.height, body.weight);
@@ -67,8 +77,11 @@ export function FitProvider({ children }) {
     const measures = measuresFor(state.body);
     const outfit = state.outfitId ? findOutfit(state.outfitId) : null;
 
+    // Suggested size for a product (needs height and weight)
     const recFor = (p) => (measures && p.idealEase ? recommend(p, measures) : null);
+    // Size to use: the shopper's pick, or the suggested one
     const sizeFor = (p) => state.manualSize[p.id] || recFor(p);
+    // Fit verdict (Tight / Regular / Relaxed / Oversized) for that size
     const verdictFor = (p, size) => (size && measures ? verdict(p, size, measures) : null);
 
     return {
@@ -76,14 +89,19 @@ export function FitProvider({ children }) {
       setBody: (key, value) => dispatch({ type: "body", key, value }),
       clearBody: () => dispatch({ type: "clear" }),
       selectOutfit: (id) => dispatch({ type: "outfit", id }),
+      // Go to the size form above The Shop (no pop-up) and focus the height.
+      // scroll = false: only open the form (e.g. "Edit" inside the size bar)
       openSize: (scroll = true) => {
         dispatch({ type: "sizeOpen", open: true });
+        // setTimeout (not requestAnimationFrame) so it also works in a background tab
         setTimeout(() => {
           const bar = document.getElementById("sizeBar");
           if (!bar) return;
           if (scroll) {
+            // the form sits at the top of the screen, followed by the products
             const top = bar.getBoundingClientRect().top + window.scrollY - 96;
             window.scrollTo({ top, behavior: "smooth" });
+            // Fallback: if the smooth scroll was interrupted, jump straight there
             setTimeout(() => {
               if (Math.abs(bar.getBoundingClientRect().top - 96) > 40) window.scrollTo({ top: bar.getBoundingClientRect().top + window.scrollY - 96, behavior: "instant" });
             }, 1200);

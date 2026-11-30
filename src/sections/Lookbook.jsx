@@ -1,5 +1,10 @@
+/* =========================================================
+   LOOKBOOK — dark section: slanted photos with
+   a large white "LOOKBOOK" on top.
+   ========================================================= */
 import { BRAND } from "../brand.js";
 
+// [file, crop position] — aligned to the top so faces stay visible
 const LOOKS = [
   ["look-3", "50% 0%"],
   ["halfzip-woman", "50% 0%"],

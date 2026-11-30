@@ -1,3 +1,8 @@
+/* =========================================================
+   THE SHOP: tabs and product cards
+   ========================================================= */
+
+/* Tabs (All · New · Tops · Bottoms · Outerwear) */
 .shop-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 2px; }
 .shop-tab {
   height: 34px;
@@ -35,6 +40,7 @@
 }
 
 @media (max-width: 760px) {
+  /* tabs: one swipeable line */
   .shop-tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -47,9 +53,11 @@
   .shop-tab { flex: none; height: 32px; padding: 0 12px; }
 }
 
+/* Grid: 5 per row on desktop */
 .shop-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px 14px; }
 .card { min-width: 0; }
 
+/* Photos: cutouts, so every card has one color. There is room around them, so hover doesn't crop them. */
 .card-media {
   position: relative;
   display: grid;
@@ -67,9 +75,10 @@
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .card:hover .card-media img { transform: scale(0.92); }
-.card.is-flash .card-media { animation: flash 1.6s ease; }
+.card.is-flash .card-media { animation: flash 1.6s ease; } /* from search */
 @keyframes flash { 0%, 60% { box-shadow: inset 0 0 0 2px var(--ink); } 100% { box-shadow: inset 0 0 0 0 var(--ink); } }
 
+/* The photo and name are buttons that open the quick view */
 .card-open {
   position: absolute;
   inset: 0;
@@ -109,6 +118,7 @@
   pointer-events: none;
 }
 
+/* "Try it on": one button at the bottom center of the photo, shown on hover */
 .card-actions {
   position: absolute;
   left: 50%;
@@ -138,6 +148,7 @@
 .card h3 { font-size: 11.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
 .price { font-family: var(--mono); font-size: 12px; margin-top: 2px; }
 
+/* Colors: round (the only round shapes besides the cart and bag count) */
 .swatches { display: flex; gap: 5px; margin-top: 7px; }
 .swatch-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
 .swatch-row .swatches { margin-top: 0; gap: 7px; }
@@ -152,6 +163,7 @@
 .swatch-btn.is-on { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink); }
 .swatch-row .color { font: 400 11px var(--mono); color: var(--mute); }
 
+/* Card sizes: clickable. Black = selected; dot = suggested */
 .card-sizes { display: flex; gap: 4px; margin-top: 8px; align-items: center; }
 .card-sizes button:not(.card-cart) {
   position: relative;
@@ -206,8 +218,10 @@
 
 @media (max-width: 760px) {
   .shop-grid { grid-template-columns: repeat(2, 1fr); }
+  /* odd count in 2 columns: center the last one */
   .shop-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); }
   .card-media img { transform: scale(0.92); }
+  /* no hover on phones: "Try it on" is always visible */
   .card-actions { opacity: 1; transform: translate(-50%, 0); }
   .chip-btn { height: 30px; padding: 0 12px; border: 1px solid var(--line); letter-spacing: 0.03em; white-space: nowrap; }
   .card-cart { width: 40px; }

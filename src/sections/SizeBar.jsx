@@ -1,3 +1,9 @@
+/* =========================================================
+   SIZE BAR — above the products in The Shop. Measurements are entered here (no pop-up).
+   "Find your size" in the hero and the size links in the Fitting Room and quick view lead here.
+   - no measurements yet / editing: the form
+   - measurements set: summary + Edit / Clear
+   ========================================================= */
 import { useState } from "react";
 import { useFit } from "../context/FitContext.jsx";
 import { useShop } from "../context/ShopContext.jsx";
@@ -7,6 +13,7 @@ import SizeForm, { sizeSummary } from "../components/SizeForm.jsx";
 export default function SizeBar() {
   const { body, measures, sizeOpen, openSize, closeSize, clearBody } = useFit();
   const { toast } = useShop();
+  // The form stays open until "Show my sizes" is pressed (it doesn't close while editing)
   const [open, setOpen] = useState(!measures);
   const showForm = open || sizeOpen || !measures;
 

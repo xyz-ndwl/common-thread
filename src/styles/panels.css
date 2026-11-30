@@ -1,7 +1,13 @@
+/* =========================================================
+   PANELS: bag, search, info dialog, log in
+   ========================================================= */
+
+/* Small thumbnail in search results */
 .bag-thumb { width: 76px; height: 90px; background: var(--mist); display: grid; place-items: center; overflow: hidden; flex: none; }
 .bag-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .info .icon-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 
+/* Search */
 .search-panel {
   position: fixed;
   top: 0;
@@ -45,6 +51,7 @@
 .search-hit:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .search-hint { padding: 12px 0; font-size: 13px; color: var(--mute); }
 
+/* Info dialog: shipping, size guide, FAQ, contact */
 .info {
   width: min(560px, calc(100% - 32px));
   max-height: 86vh;
@@ -101,6 +108,7 @@
 }
 .contact-form input:focus, .contact-form textarea:focus { outline-offset: -1px; background: var(--paper); outline: 1.5px solid var(--ink); }
 
+/* Bag drawer */
 body.no-scroll { overflow: hidden; }
 .scrim { position: fixed; inset: 0; z-index: 70; background: rgba(26, 26, 26, 0.35); }
 .scrim[hidden] { display: none; }
@@ -142,6 +150,7 @@ body.no-scroll { overflow: hidden; }
 .qty span { min-width: 26px; text-align: center; font: 500 12px var(--mono); }
 .bag-side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; }
 
+/* Empty bag: centered, with an icon, text and category shortcuts */
 .bag-empty {
   min-height: 100%;
   display: flex;
@@ -180,6 +189,7 @@ body.no-scroll { overflow: hidden; }
 .drawer-foot .fit-total { margin-top: 0; }
 .drawer-note { font-size: 11px; color: var(--mute); margin-top: 10px; text-align: center; }
 
+/* Log in / Sign up */
 .auth { width: min(440px, calc(100% - 32px)); }
 .auth-reason { margin: 16px 0 0; padding: 12px 14px; background: var(--mist); font-size: 13px; }
 .auth-tabs { margin: 18px 0 4px; }

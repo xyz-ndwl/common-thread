@@ -1,9 +1,10 @@
 import { useEffect, useRef } from "react";
 import { createViewer } from "../../lib/viewer3d.js";
 
+// Shows an outfit's .glb. Three.js is not loaded until there is a url.
 export default function Viewer3D({ url, resetKey, onError }) {
   const host = useRef(null);
-  const viewer = useRef(null);
+  const viewer = useRef(null); // viewer Promise, so it's created only once
 
   useEffect(() => () => {
     viewer.current?.then((v) => v.dispose()).catch(() => {});
@@ -17,7 +18,7 @@ export default function Viewer3D({ url, resetKey, onError }) {
       .then((v) => v.show(url))
       .then((ok) => { if (!ok) onError(url); })
       .catch(() => onError(url));
-  }, [url]);
+  }, [url]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (resetKey) viewer.current?.then((v) => v.reset());

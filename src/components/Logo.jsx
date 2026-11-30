@@ -1,5 +1,6 @@
 import { BRAND } from "../brand.js";
 
+// Logo mark: a circle (button / spool) with a thread running through it
 export function LogoMark({ className = "logo-mark" }) {
   return (
     <svg className={className} viewBox="0 0 32 32" aria-hidden="true" style={{ fill: "none" }}>

@@ -1,7 +1,9 @@
+/* Large footer name: the letters drop in when they enter the screen
+   and jump when the cursor passes over them. */
 import { useEffect, useRef } from "react";
 import { BRAND } from "../brand.js";
 
-const COLOR = "#1a1a1a";
+const COLOR = "#1a1a1a"; // color when hit by the cursor
 const REDUCED = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function Wordmark() {
@@ -31,6 +33,7 @@ export default function Wordmark() {
     const tick = () => {
       let moving = false;
       for (const L of letters) {
+        // spring back into place with a slight bounce
         L.vy += -L.y * 0.075; L.vy *= 0.84; L.y += L.vy;
         L.vr += -L.r * 0.07; L.vr *= 0.82; L.r += L.vr;
         if (Math.abs(L.y) > 0.3 || Math.abs(L.vy) > 0.3 || Math.abs(L.r) > 0.2) moving = true;
@@ -78,6 +81,7 @@ export default function Wordmark() {
     host.addEventListener("pointermove", onMove);
     host.addEventListener("pointerleave", onLeave);
 
+    // On entering the screen: the letters drop from above
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();

@@ -1,3 +1,4 @@
+/* All site styles. Order matters: base and components first, then each section. */
 @import "./base.css";
 @import "./components.css";
 @import "./header.css";

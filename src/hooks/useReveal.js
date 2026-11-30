@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 
+// Parts that appear on scroll, and the delay (ms) between them
 const GROUPS = [
   [".section-head", 0],
   [".cat-tile", 110],
@@ -13,6 +14,7 @@ const GROUPS = [
 
 const REDUCED = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Uses an attribute (data-in) instead of a class, so React className updates don't remove it
 export function useReveal() {
   useEffect(() => {
     const root = document.documentElement;

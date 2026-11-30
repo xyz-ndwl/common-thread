@@ -3,6 +3,7 @@ import { BRAND } from "../brand.js";
 import { useShop } from "../context/ShopContext.jsx";
 import Modal from "./Modal.jsx";
 
+// Login or signup form. Shows an error below the fields when something is wrong.
 function AuthForm({ fields, submitLabel, onSubmit, footer }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);

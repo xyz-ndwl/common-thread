@@ -13,6 +13,7 @@ function SizeRows({ category, cols }) {
   ));
 }
 
+// Content of each info dialog (opened from the footer: Shipping, Size Guide, FAQ)
 const INFO = {
   shipping: {
     title: "Shipping & Returns",

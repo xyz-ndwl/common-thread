@@ -1,5 +1,9 @@
+/* =========================================================
+   SHOP BY CATEGORY — three large tiles: Tops, Bottoms, Outerwear
+   ========================================================= */
 import { useShop } from "../context/ShopContext.jsx";
 
+// key = Shop tab to open
 const CATEGORIES = [
   { key: "top", label: "Tops", note: "Hoodies, tees, jerseys", photo: "tops-raglan", focus: "50% 45%" },
   { key: "bottom", label: "Bottoms", note: "Jeans, cargos, sweats", photo: "bottoms-carpenter", focus: "50% 55%" },

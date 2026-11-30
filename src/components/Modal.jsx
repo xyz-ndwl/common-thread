@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { CloseIcon } from "./Icons.jsx";
 
+// A <dialog> controlled by React state. Also closes on an outside click or Esc.
 export default function Modal({ open, onClose, title, className = "info", children }) {
   const ref = useRef(null);
 
@@ -8,7 +9,7 @@ export default function Modal({ open, onClose, title, className = "info", childr
     const dlg = ref.current;
     if (open && !dlg.open) {
       dlg.showModal();
-      dlg.focus();
+      dlg.focus(); // focus the dialog itself, so the close button has no outline on open
     }
     if (!open && dlg.open) dlg.close();
   }, [open]);

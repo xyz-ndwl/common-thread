@@ -1,10 +1,16 @@
+/* =========================================================
+   CONTACT
+   Left: quick answers (Size guide, Shipping, FAQ) and contact details.
+   Right: form. The placeholder changes with the topic; after sending, a thank-you replaces the form.
+   ========================================================= */
 import { useEffect, useRef, useState } from "react";
 import { BRAND } from "../brand.js";
 import { useShop } from "../context/ShopContext.jsx";
 import { useFit } from "../context/FitContext.jsx";
 
-const MAX = 600;
+const MAX = 600; // message length
 
+// key = InfoDialog content
 const ANSWERS = [
   { key: "sizes", title: "Size guide", text: "Every piece in cm" },
   { key: "shipping", title: "Shipping", text: "Delivery and returns" },
@@ -43,7 +49,7 @@ export default function Contact() {
   const { openSize } = useFit();
   const [topic, setTopic] = useState(TOPICS[0]);
   const [message, setMessage] = useState("");
-  const [sentBy, setSentBy] = useState(null);
+  const [sentBy, setSentBy] = useState(null); // sender's name
 
   function send(e) {
     e.preventDefault();

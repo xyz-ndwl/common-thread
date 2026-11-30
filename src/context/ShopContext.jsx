@@ -1,9 +1,14 @@
+/* =========================================================
+   SHOP CONTEXT — account, bag, search, dialogs and toast.
+   Shoppers can add to the bag without logging in (guest bag).
+   Login is only needed at checkout; the guest bag is then merged into the account's bag.
+   ========================================================= */
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
 import { findProduct } from "../data/products.js";
 import * as Auth from "../lib/auth.js";
 import { read, write } from "../lib/storage.js";
 
-export const FREE_SHIP = 2500;
+export const FREE_SHIP = 2500; // free shipping at this subtotal or more
 
 const GUEST = "guest";
 const bagKey = (user) => `commonthread-bag:${user ? user.email : GUEST}`;
@@ -11,6 +16,7 @@ function loadBag(user) {
   const saved = read(bagKey(user), []);
   return Array.isArray(saved) ? saved.filter((i) => findProduct(i.id)) : [];
 }
+// Merge two bags (same product + size + color = add to qty)
 function mergeBags(into, from) {
   const out = into.map((i) => ({ ...i }));
   for (const g of from) {
@@ -25,15 +31,15 @@ const ShopContext = createContext(null);
 
 export function ShopProvider({ children }) {
   const [user, setUser] = useState(Auth.currentUser);
-  const userRef = useRef(user);
+  const userRef = useRef(user); // keeps the user current inside older functions
   const [bag, setBag] = useState(() => loadBag(user));
   const [bagOpen, setBagOpen] = useState(false);
   const [auth, setAuth] = useState({ open: false, tab: "login", reason: "" });
-  const pending = useRef(null);
+  const pending = useRef(null); // action to run after login (e.g. checkout)
   const [infoKey, setInfoKey] = useState(null);
   const [search, setSearch] = useState({ open: false, showAll: false });
-  const [shopTab, setShopTab] = useState("all");
-  const [quick, setQuick] = useState(null);
+  const [shopTab, setShopTab] = useState("all"); // Shop tab: all, new, top, bottom, outerwear
+  const [quick, setQuick] = useState(null); // quick view: { id, color }
   const [toastState, setToastState] = useState({ message: "", on: false, id: 0 });
   const toastTimer = useRef(0);
 
@@ -47,6 +53,7 @@ export function ShopProvider({ children }) {
     userRef.current = u;
     setUser(u);
     if (u) {
+      // just logged in: merge the guest bag into the account's bag
       const guest = loadBag(null);
       const merged = mergeBags(loadBag(u), guest);
       write(bagKey(u), merged);
@@ -57,6 +64,8 @@ export function ShopProvider({ children }) {
     }
   }, []);
 
+  /* ---------- Bag ---------- */
+  // Bag of the current user (or guest), always re-read so it's correct right after login
   const updateBag = useCallback((fn) => {
     const u = userRef.current;
     const next = fn(loadBag(u).map((i) => ({ ...i })));
@@ -64,12 +73,14 @@ export function ShopProvider({ children }) {
     setBag(next);
   }, []);
 
+  /* ---------- Auth ---------- */
   const openAuth = useCallback(({ tab = "login", reason = "" } = {}) => setAuth({ open: true, tab, reason }), []);
   const closeAuth = useCallback(() => {
-    pending.current = null;
+    pending.current = null; // login cancelled: drop the pending action
     setAuth((a) => ({ ...a, open: false }));
   }, []);
 
+  // Run `action` if logged in; otherwise log in first, then continue
   const requireAuth = useCallback((reason, action) => {
     if (userRef.current) return action();
     pending.current = action;
@@ -95,6 +106,7 @@ export function ShopProvider({ children }) {
     addToBag: (entries, message) => {
       updateBag((lines) => {
         for (const { id, size, color } of entries) {
+          // one line per product + size + color
           const c = color || findProduct(id).color;
           const line = lines.find((i) => i.id === id && i.size === size && (i.color || findProduct(id).color) === c);
           if (line) line.qty += 1;
@@ -104,6 +116,7 @@ export function ShopProvider({ children }) {
       });
       toast(message);
     },
+    // Checkout: the only step that needs a login (demo, no real payment)
     checkout: () => requireAuth("Log in or create an account to check out.", () => toast("Demo site: checkout isn't live.")),
     changeQty: (index, delta) =>
       updateBag((lines) => {

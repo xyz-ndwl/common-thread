@@ -1,3 +1,10 @@
+/* =========================================================
+   AUTH — demo Log in / Sign up
+   This project has no server, so accounts are saved
+   in the browser (localStorage). Passwords are not stored as
+   plain text, only as a salted SHA-256 hash. For demo and
+   portfolio use only, not for a real store.
+   ========================================================= */
 import { read, write } from "./storage.js";
 
 const USERS_KEY = "commonthread-users";
@@ -12,6 +19,7 @@ async function hash(password, salt) {
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
     return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
   }
+  // Fallback when Web Crypto is unavailable
   let h = 5381;
   for (const ch of text) h = (h * 33) ^ ch.charCodeAt(0);
   return "x" + (h >>> 0).toString(16);
@@ -24,6 +32,7 @@ function newSalt() {
   return Math.random().toString(16).slice(2);
 }
 
+/* Who is logged in: { email, name } or null */
 export function currentUser() {
   const email = read(SESSION_KEY, null);
   const u = email && users()[email];

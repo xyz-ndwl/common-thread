@@ -33,6 +33,7 @@ export default function Why() {
         </div>
       </div>
       <div className="why-split">
+        {/* Text panel instead of a photo, so Lookbook photos aren't repeated */}
         <div className="why-statement">
           <span>Built for the body you have</span>
           <b>Real fit.<br />Real people.</b>

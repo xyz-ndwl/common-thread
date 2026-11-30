@@ -1,9 +1,14 @@
+/* =========================================================
+   QUICK VIEW — larger photo, colors, sizes, size chart and details
+   of one product, without leaving the Shop.
+   ========================================================= */
 import { useEffect, useState } from "react";
 import { findProduct, outfitWith, peso } from "../data/products.js";
 import { useShop } from "../context/ShopContext.jsx";
 import { useFit } from "../context/FitContext.jsx";
 import Modal from "./Modal.jsx";
 
+// Size chart columns per category
 const CATEGORY = { top: "Tops", bottom: "Bottoms", outerwear: "Outerwear" };
 
 const CHART = {
@@ -17,18 +22,20 @@ function Body({ p, startColor, close }) {
   const { selectOutfit, sizeFor, recFor, verdictFor, openSize } = useFit();
   const [colorIdx, setColorIdx] = useState(Math.max(0, p.colors.findIndex((c) => c.name === startColor)));
   const color = p.colors[colorIdx];
-  const mine = recFor(p);
+  const mine = recFor(p); // suggested from the shopper's measurements
   const [picked, setPicked] = useState(null);
   const size = picked || sizeFor(p);
   const fit = verdictFor(p, size);
   const sizes = Object.keys(p.sizes);
 
   const look = outfitWith(p.id, color.name);
+  // In the Fitting Room: open the look with this piece, if there is one
   function toFit() {
     if (look) selectOutfit(look.id);
     close();
     document.getElementById("fit")?.scrollIntoView({ behavior: "smooth" });
   }
+  // No measurements yet: close the quick view and go to the size form above The Shop
   function addSize() {
     close();
     openSize();
@@ -47,6 +54,7 @@ function Body({ p, startColor, close }) {
       </div>
 
       <div className="qv-info">
+        {/* The name is in the window header (sticky at the top) */}
         <div className="qv-top">
           <p className="qv-cat">{CATEGORY[p.category]}{p.isNew && <span> · New</span>}</p>
           <p className="qv-price">{peso(p.price)}</p>
@@ -117,6 +125,7 @@ function Body({ p, startColor, close }) {
 export default function QuickView() {
   const { quick, closeQuick } = useShop();
   const p = quick && findProduct(quick.id);
+  // remember the last product so the content stays visible while closing
   const [last, setLast] = useState(null);
   useEffect(() => { if (quick) setLast(quick); }, [quick]);
   const shown = p ? quick : last;

@@ -1,3 +1,7 @@
+/* =========================================================
+   SHOP — every product, with tabs: All · New · Tops · Bottoms · Outerwear.
+   The "Shop by category" tiles open this section already filtered.
+   ========================================================= */
 import { useRef, useState } from "react";
 import { PRODUCTS, SHOP_TABS, inTab, outfitWith, peso, srcSetOf } from "../data/products.js";
 import { useFit } from "../context/FitContext.jsx";
@@ -9,13 +13,15 @@ import SizeBar from "./SizeBar.jsx";
 function ProductCard({ p }) {
   const { selectOutfit, sizeFor } = useFit();
   const { addToBag, toast, openQuick } = useShop();
+  // Selected color: changes the photo
   const [colorIdx, setColorIdx] = useState(0);
   const color = p.colors[colorIdx];
-  const mine = sizeFor(p);
-  const look = outfitWith(p.id, color.name);
-  const [picked, setPicked] = useState(null);
+  const mine = sizeFor(p); // suggested size (once measurements are set)
+  const look = outfitWith(p.id, color.name); // Fitting Room look with this product and color
+  const [picked, setPicked] = useState(null); // size picked on the card
   const size = picked || mine;
 
+  // For products in a look: open that look in the Fitting Room
   function view() {
     selectOutfit(look.id);
     document.getElementById("fit")?.scrollIntoView({ behavior: "smooth" });
@@ -32,9 +38,11 @@ function ProductCard({ p }) {
     <article className="card" data-id={p.id}>
       <div className="card-media">
         {p.isNew && <span className="card-badge">New</span>}
+        {/* Click the photo or name: quick view */}
         <button type="button" className="card-open" aria-label={`Quick view: ${p.name}, ${color.name}`} onClick={() => openQuick(p.id, color.name)}>
           <img src={color.small} srcSet={srcSetOf(color)} sizes="(max-width: 760px) 46vw, (max-width: 1000px) 30vw, (max-width: 1200px) 23vw, 18vw" alt="" loading="lazy" decoding="async" width="500" height="500" />
         </button>
+        {/* Shown on hover, only for products in a look */}
         {look && (
           <div className="card-actions">
             <button type="button" className="chip-btn" onClick={view}>Try it on</button>
@@ -92,6 +100,7 @@ function ProductCard({ p }) {
 export default function Shop() {
   const { shopTab, setShopTab } = useShop();
   const items = PRODUCTS.filter((p) => inTab(p, shopTab));
+  // After switching tabs: the cards fade in briefly (not on first load, which has its own reveal)
   const firstTab = useRef(shopTab);
   const switched = useRef(false);
   if (shopTab !== firstTab.current) switched.current = true;

@@ -64,6 +64,7 @@ export default function BagDrawer() {
               <p className="be-title">Your bag is empty</p>
               <p className="be-text">Add a few basics. Pick your size once and every piece shows the one that fits.</p>
               <a href="#products" className="btn btn-solid btn-block" onClick={() => { setShopTab("new"); setBagOpen(false); }}>Shop new arrivals</a>
+              {/* Shortcuts to each category */}
               <div className="be-cats">
                 {[["top", "Tops"], ["bottom", "Bottoms"], ["outerwear", "Outerwear"]].map(([key, label]) => (
                   <a key={key} href="#products" onClick={() => { setShopTab(key); setBagOpen(false); }}>{label}</a>

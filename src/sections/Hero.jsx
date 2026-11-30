@@ -1,3 +1,8 @@
+/* =========================================================
+   HERO — full-bleed photo background,
+   with a large condensed headline on the left (over the bright part of the photo).
+   On phones: full-screen photo with white text at the bottom.
+   ========================================================= */
 import { BRAND } from "../brand.js";
 import { useFit } from "../context/FitContext.jsx";
 import { RulerIcon } from "../components/Icons.jsx";
@@ -50,6 +55,7 @@ export default function Hero() {
 
         <div className="sh-cta">
           <a href="#shop" className="sh-btn">Shop now <span aria-hidden="true">→</span></a>
+          {/* Goes to the size form above The Shop (followed by the products) */}
           <button type="button" className={`sh-size${measures ? " is-set" : ""}`} onClick={() => openSize()}>
             <span className="sh-size-icon" aria-hidden="true">
               <RulerIcon />

@@ -1,3 +1,4 @@
+/* Fitting Room right panel: the pieces in the look, their sizes, the total, and "Add outfit to bag" */
 import { findProduct, peso, thumbFor } from "../../data/products.js";
 import { useFit } from "../../context/FitContext.jsx";
 import { useShop } from "../../context/ShopContext.jsx";
