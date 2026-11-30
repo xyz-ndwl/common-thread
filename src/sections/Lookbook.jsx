@@ -1,12 +1,12 @@
 import { BRAND } from "../brand.js";
 
 const LOOKS = [
-  ["look-3", "50% 18%"],
-  ["halfzip-woman", "50% 25%"],
-  ["leather-skirt", "50% 25%"],
-  ["hero-bomber", "50% 20%"],
-  ["tee-stairs", "50% 40%"],
-  ["look-2", "50% 20%"],
+  ["look-3", "50% 0%"],
+  ["halfzip-woman", "50% 0%"],
+  ["leather-skirt", "50% 0%"],
+  ["hero-bomber", "50% 0%"],
+  ["tee-stairs", "50% 10%"],
+  ["look-2", "50% 0%"],
 ];
 
 export default function Lookbook() {
