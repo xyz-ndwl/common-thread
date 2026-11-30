@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { BRAND } from "../brand.js";
 
-const COLOR = "#111112";
+const COLOR = "#1a1a1a";
 const REDUCED = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function Wordmark() {
