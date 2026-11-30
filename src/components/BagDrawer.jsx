@@ -1,10 +1,10 @@
 import { useEffect, useRef } from "react";
-import { findProduct, peso, photoFor } from "../data/products.js";
+import { findProduct, peso, thumbFor } from "../data/products.js";
 import { FREE_SHIP, useShop } from "../context/ShopContext.jsx";
 import { CloseIcon } from "./Icons.jsx";
 
 export default function BagDrawer() {
-  const { bag, bagOpen, setBagOpen, changeQty, removeLine, toast } = useShop();
+  const { user, bag, bagOpen, setBagOpen, changeQty, removeLine, checkout } = useShop();
   const closeBtn = useRef(null);
   const count = bag.reduce((n, i) => n + i.qty, 0);
   const subtotal = bag.reduce((sum, i) => sum + findProduct(i.id).price * i.qty, 0);
@@ -39,7 +39,7 @@ export default function BagDrawer() {
               const p = findProduct(line.id);
               return (
                 <li className="bag-item" key={`${line.id}-${line.size}-${line.color || ""}`}>
-                  <div className="bag-thumb"><img className="is-photo" src={photoFor(p, line.color)} alt="" /></div>
+                  <div className="bag-thumb"><img className="is-photo" src={thumbFor(p, line.color)} alt="" /></div>
                   <div className="bag-info">
                     <p className="bag-name">{p.name}</p>
                     <p className="bag-meta">{line.color || p.color} · {line.size}</p>
@@ -65,8 +65,8 @@ export default function BagDrawer() {
         </ul>
         <div className="drawer-foot">
           <div className="fit-total"><span>Subtotal</span><b>{peso(subtotal)}</b></div>
-          <button type="button" className="btn btn-solid btn-block" disabled={count === 0} onClick={() => toast("Demo site: checkout isn't live.")}>
-            Checkout
+          <button type="button" className="btn btn-solid btn-block" disabled={count === 0} onClick={checkout}>
+            {user ? "Checkout" : "Log in to checkout"}
           </button>
           <p className="drawer-note">Demo site: checkout isn't live.</p>
         </div>

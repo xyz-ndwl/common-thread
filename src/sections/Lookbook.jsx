@@ -14,7 +14,7 @@ export default function Lookbook() {
     <section className="lb" id="lookbook">
       <div className="lb-head">
         <span>Styled by {BRAND.name}</span>
-        <a href="#products">Shop the look →</a>
+        <a href="#products">Shop the collection →</a>
       </div>
       <div className="lb-strip">
         {LOOKS.map(([file, focus], i) => (

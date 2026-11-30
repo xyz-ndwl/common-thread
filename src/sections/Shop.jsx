@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { PRODUCTS, SHOP_TABS, inTab, peso } from "../data/products.js";
+import { PRODUCTS, SHOP_TABS, inTab, peso, srcSetOf } from "../data/products.js";
 import { useFit } from "../context/FitContext.jsx";
 import { useShop } from "../context/ShopContext.jsx";
 import { BRAND } from "../brand.js";
@@ -7,7 +7,7 @@ import { CartAddIcon } from "../components/Icons.jsx";
 
 function ProductCard({ p }) {
   const { select, sizeFor } = useFit();
-  const { addToBag, toast } = useShop();
+  const { addToBag, toast, openQuick } = useShop();
   const [colorIdx, setColorIdx] = useState(0);
   const color = p.colors[colorIdx];
   const mine = sizeFor(p);
@@ -30,14 +30,16 @@ function ProductCard({ p }) {
     <article className="card" data-id={p.id}>
       <div className="card-media">
         {p.isNew && <span className="card-badge">New</span>}
-        <img className="is-photo" src={color.photo} alt={`${p.name}, ${color.name}`} loading="lazy" />
+        <button type="button" className="card-open" aria-label={`Quick view: ${p.name}, ${color.name}`} onClick={() => openQuick(p.id, color.name)}>
+          <img className="is-photo" src={color.small} srcSet={srcSetOf(color)} sizes="(max-width: 760px) 46vw, (max-width: 1000px) 30vw, (max-width: 1200px) 23vw, 18vw" alt="" loading="lazy" decoding="async" width="500" height="500" />
+        </button>
         {color.model3d && (
           <div className="card-actions">
             <button type="button" className="chip-btn chip-3d" onClick={view}>View in 3D</button>
           </div>
         )}
       </div>
-      <h3>{p.name}</h3>
+      <h3><button type="button" className="card-name" onClick={() => openQuick(p.id, color.name)}>{p.name}</button></h3>
       <p className="price">{peso(p.price)}</p>
       <div className="swatch-row">
         {p.colors.length > 1 && (

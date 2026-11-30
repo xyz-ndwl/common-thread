@@ -50,7 +50,7 @@ export default function SearchPanel() {
           hits.map((p) => (
             <li key={p.id}>
               <button type="button" className="search-hit" onClick={() => { closeSearch(); setShopTab("all"); requestAnimationFrame(() => showProduct(p.id)); }}>
-                <span className="bag-thumb"><img className="is-photo" src={p.cardSrc} alt="" /></span>
+                <span className="bag-thumb"><img className="is-photo" src={p.thumbSrc} alt="" /></span>
                 <span><b>{p.name}</b><small>{p.colors.map((c) => c.name).join(" · ")}</small></span>
                 <span className="price">{peso(p.price)}</span>
               </button>

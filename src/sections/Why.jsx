@@ -8,12 +8,12 @@ const POINTS = [
   },
   {
     title: "Fewer returns",
-    text: "See the size worn by someone built like you before you decide.",
+    text: "See it in 3D and get your size before you buy, not after.",
     icon: <><path d="M6 13a10 10 0 1 1 1 9" /><path d="M6 6v7h7" /></>,
   },
   {
     title: "Built to mix",
-    text: "Neutral tones and clean cuts that pair with everything you own.",
+    text: "Easy colors and clean cuts that pair with everything you own.",
     icon: <><rect x="4" y="4" width="10" height="10" /><rect x="18" y="4" width="10" height="10" /><rect x="4" y="18" width="10" height="10" /><rect x="18" y="18" width="10" height="10" /></>,
   },
   {

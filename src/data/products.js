@@ -207,11 +207,16 @@ export const BASE_MODELS = {
 export const peso = (n) => "₱" + n.toLocaleString("en-PH");
 export const findProduct = (id) => PRODUCTS.find((p) => p.id === id);
 
+const smallOf = (src) => src.replace(/\.webp$/, "-500.webp");
 for (const p of PRODUCTS) {
+  for (const c of p.colors) c.small = smallOf(c.photo);
   p.color = p.colors[0].name;
-  p.cardSrc = p.thumbSrc = p.colors[0].photo;
+  p.cardSrc = p.colors[0].photo;
+  p.thumbSrc = p.colors[0].small;
 }
+export const srcSetOf = (c) => `${c.small} 500w, ${c.photo} 1000w`;
 
 export const modelFor = (p, colorName) => p.colors.find((c) => c.name === colorName)?.model3d || null;
 
 export const photoFor = (p, colorName) => p.colors?.find((c) => c.name === colorName)?.photo || p.cardSrc;
+export const thumbFor = (p, colorName) => p.colors?.find((c) => c.name === colorName)?.small || p.thumbSrc;

@@ -5,7 +5,7 @@ const DETAILS = [
   { label: "Email", icon: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>, value: <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a> },
   { label: "Hours", icon: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>, value: <span>Mon–Sat, 10 AM – 7 PM</span> },
   { label: "Location", icon: <><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></>, value: <span>Metro Manila, Philippines</span> },
-  { label: "Instagram", icon: <><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="0.8" /></>, value: <a href="#">{BRAND.instagram}</a> },
+  { label: "Instagram", icon: <><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="0.8" /></>, value: <span>{BRAND.instagram}</span> },
 ];
 
 export default function Contact() {
@@ -29,6 +29,7 @@ export default function Contact() {
               </div>
             ))}
           </dl>
+          <p className="contact-demo">Demo store: these contact details are placeholders.</p>
         </div>
 
         <form className="contact-card" onSubmit={(e) => { e.preventDefault(); setSent(true); e.currentTarget.reset(); }}>
