@@ -23,11 +23,11 @@ export default function Lookbook() {
       </div>
       <div className="lb-strip">
         {LOOKS.map(([file, focus], i) => (
-          <figure key={file} className="lb-panel">
+          <figure key={file} className="lb-panel" style={{ "--i": i }}>
             <img src={`assets/photos/models/${file}.webp`} alt={`${BRAND.name} look ${i + 1}`} loading="lazy" style={{ objectPosition: focus }} />
           </figure>
         ))}
-        <h2 className="lb-word">Lookbook</h2>
+        <h2 className="lb-word" data-text="Lookbook">Lookbook</h2>
       </div>
       <p className="lb-foot">
         <span>Drop 01 · {LOOKS.length} looks</span>

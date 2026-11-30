@@ -4,13 +4,16 @@ import { useEffect } from "react";
 const GROUPS = [
   [".section-head", 0],
   [".cat-tile", 110],
-  ["#shopGrid .card", 90],
+  ["#shopGrid .card", 70],
   [".lb-strip", 0],
-  [".fr-panel", 120],
+  [".fr", 0],
   [".why-statement, .why-grid li", 90],
   [".contact-info, .contact-card", 120],
   [".footer-brand, .footer-col", 80],
 ];
+
+// Shop cards are delayed by their place in the row, so every row starts right away
+const columns = (el) => (el.classList.contains("card") ? getComputedStyle(el.parentElement).gridTemplateColumns.split(" ").length : 6);
 
 const REDUCED = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -22,7 +25,7 @@ export function useReveal() {
     const all = GROUPS.flatMap(([sel, step]) =>
       [...document.querySelectorAll(sel)].map((el, i) => {
         el.setAttribute("data-reveal", "");
-        el.style.setProperty("--d", `${(i % 6) * step}ms`);
+        el.style.setProperty("--d", `${(i % columns(el)) * step}ms`);
         return el;
       })
     );

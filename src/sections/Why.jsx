@@ -45,6 +45,7 @@ export default function Why() {
               <svg viewBox="0 0 32 32" aria-hidden="true">{pt.icon}</svg>
               <h3>{pt.title}</h3>
               <p>{pt.text}</p>
+              <svg className="why-line" aria-hidden="true"><rect width="100%" height="100%" pathLength="1" /></svg>
             </li>
           ))}
         </ul>
