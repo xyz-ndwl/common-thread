@@ -23,8 +23,8 @@ function initialState() {
   const state = { body: { ...DEFAULT_BODY }, outfitId: null, manualSize: {}, failed3d: [], sizeOpen: false };
   const saved = read(FIT_KEY, null);
   if (saved?.body) {
-    const { height, weight, build } = saved.body;
-    state.body = { ...state.body, height: height ?? null, weight: weight ?? null };
+    const { height, weight, bust, build } = saved.body;
+    state.body = { ...state.body, height: height ?? null, weight: weight ?? null, bust: bust ?? null };
     if (BUILDS.some((b) => b.value === build)) state.body.build = build;
   }
   if (saved?.manualSize) state.manualSize = saved.manualSize;

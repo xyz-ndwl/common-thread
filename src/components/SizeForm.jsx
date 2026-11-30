@@ -1,4 +1,4 @@
-import { BUILDS, FIELDS, useFit } from "../context/FitContext.jsx";
+import { FIELDS, useFit } from "../context/FitContext.jsx";
 import WheelPicker from "./WheelPicker.jsx";
 
 const TYPES = [["fem", "Women"], ["masc", "Men"]];
@@ -15,8 +15,9 @@ export function sizeSummary(body, measures) {
 }
 
 export default function SizeForm({ className = "" }) {
-  const { body, setBody } = useFit();
-  const rest = REST[body.type === "fem" ? "fem" : "masc"];
+  const { body, measures, setBody } = useFit();
+  const base = REST[body.type === "fem" ? "fem" : "masc"];
+  const rest = { ...base, bust: measures?.estChest ?? (body.type === "fem" ? 86 : 95) };
 
   return (
     <div className={`size-form ${className}`.trim()}>
@@ -27,20 +28,20 @@ export default function SizeForm({ className = "" }) {
           </button>
         ))}
       </div>
-      {FIELDS.filter((f) => f.key !== "bust").map((f) => (
+      {FIELDS.map((f) => (
         <WheelPicker
           key={f.key}
-          label={f.label}
+          label={f.key === "bust" ? "Chest" : f.label}
           value={body[f.key]}
           min={f.min}
           max={f.max}
           unit={f.unit}
           rest={rest[f.key]}
+          emptyLabel={f.optional ? "Auto" : undefined}
           onChange={(v) => setBody(f.key, v)}
           row={28}
         />
       ))}
-      <WheelPicker label="Chest" value={body.build} options={BUILDS} onChange={(v) => setBody("build", v)} row={28} />
     </div>
   );
 }

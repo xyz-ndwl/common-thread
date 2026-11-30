@@ -4,9 +4,11 @@ import { useShop } from "../context/ShopContext.jsx";
 import { useFit } from "../context/FitContext.jsx";
 import Modal from "./Modal.jsx";
 
+const CATEGORY = { top: "Tops", bottom: "Bottoms", outerwear: "Outerwear" };
+
 const CHART = {
-  top: [["chest", "Chest (pit to pit)"], ["length", "Length"]],
-  outerwear: [["chest", "Chest (pit to pit)"], ["length", "Length"]],
+  top: [["chest", "Chest"], ["length", "Length"]],
+  outerwear: [["chest", "Chest"], ["length", "Length"]],
   bottom: [["waist", "Waist"], ["hip", "Hip"], ["length", "Outseam"]],
 };
 
@@ -45,35 +47,41 @@ function Body({ p, startColor, close }) {
       </div>
 
       <div className="qv-info">
-        <p className="price qv-price">{peso(p.price)}</p>
-
-        <p className="qv-label">Color <b>{color.name}</b></p>
-        <div className="swatches qv-swatches" role="group" aria-label="Colors">
-          {p.colors.map((c, i) => (
-            <button key={c.name} type="button" className={`swatch swatch-btn${i === colorIdx ? " is-on" : ""}`}
-              style={{ background: c.hex }} aria-label={c.name} aria-pressed={i === colorIdx} title={c.name}
-              onClick={() => setColorIdx(i)} />
-          ))}
+        <div className="qv-top">
+          <p className="qv-cat">{CATEGORY[p.category]}{p.isNew && <span> · New</span>}</p>
+          <p className="qv-price">{peso(p.price)}</p>
         </div>
 
-        {mine ? (
-          <div className="qv-you">
-            <p>Your size: <b>{mine}</b></p>
-            {fit && <p className="qv-fit"><span className={`badge badge-${fit.key}`}>{fit.label}</span> {size !== mine && <>In {size}: </>}{fit.note}</p>}
+        <section className="qv-block">
+          <p className="qv-label">Color <b>{color.name}</b></p>
+          <div className="swatches qv-swatches" role="group" aria-label="Colors">
+            {p.colors.map((c, i) => (
+              <button key={c.name} type="button" className={`swatch swatch-btn${i === colorIdx ? " is-on" : ""}`}
+                style={{ background: c.hex }} aria-label={c.name} aria-pressed={i === colorIdx} title={c.name}
+                onClick={() => setColorIdx(i)} />
+            ))}
           </div>
-        ) : (
-          <div className="qv-you is-empty">
-            <p>Want your size for this piece?</p>
-            <button type="button" className="qv-link" onClick={addSize}>Add your size →</button>
+        </section>
+
+        <section className="qv-block">
+          <div className="qv-label-row">
+            <p className="qv-label">Size</p>
+            {mine ? (
+              <p className="qv-mine">Your size <b>{mine}</b></p>
+            ) : (
+              <button type="button" className="qv-link" onClick={addSize}>Get your size →</button>
+            )}
           </div>
-        )}
-        <p className="qv-label">Size</p>
-        <div className="card-sizes qv-sizes" role="group" aria-label="Sizes">
-          {sizes.map((s) => (
-            <button key={s} type="button" className={`${s === size ? "is-on" : ""}${s === mine ? " is-mine" : ""}`.trim() || undefined}
-              aria-pressed={s === size} onClick={() => setPicked(s === picked ? null : s)}>{s}</button>
-          ))}
-        </div>
+          <div className="card-sizes qv-sizes" role="group" aria-label="Sizes">
+            {sizes.map((s) => (
+              <button key={s} type="button" className={`${s === size ? "is-on" : ""}${s === mine ? " is-mine" : ""}`.trim() || undefined}
+                aria-pressed={s === size} onClick={() => setPicked(s === picked ? null : s)}>{s}</button>
+            ))}
+          </div>
+          {fit && (
+            <p className="qv-fit"><span className={`badge badge-${fit.key}`}>{fit.label}</span> {size !== mine && <>In {size}: </>}{fit.note}</p>
+          )}
+        </section>
 
         <div className="qv-actions">
           <button type="button" className="btn btn-solid btn-block" onClick={add}>
@@ -82,12 +90,13 @@ function Body({ p, startColor, close }) {
           {look && <button type="button" className="btn btn-block qv-3d" onClick={toFit}>Try it on in 3D</button>}
         </div>
 
-        <h3>Details</h3>
-        <ul className="qv-features">{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
+        <section className="qv-block">
+          <p className="qv-label">Details</p>
+          <ul className="qv-features">{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
+        </section>
 
         <details className="qv-chart-wrap">
-          <summary>See size chart <small>cm</small></summary>
-          <div className="table-wrap">
+          <summary>Size chart <small>cm</small><span className="qv-plus" aria-hidden="true" /></summary>
           <table className="qv-chart">
             <thead><tr><th scope="col">Size</th>{CHART[p.category].map(([, label]) => <th key={label} scope="col">{label}</th>)}</tr></thead>
             <tbody>
@@ -99,7 +108,6 @@ function Body({ p, startColor, close }) {
               ))}
             </tbody>
           </table>
-          </div>
         </details>
       </div>
     </div>
