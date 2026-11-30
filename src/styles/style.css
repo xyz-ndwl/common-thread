@@ -1241,7 +1241,7 @@ html { scroll-padding-top: 72px; }
   .sh-size:hover .sh-size-text small { color: var(--mute); }
 }
 
-.size-bar { margin: 0 0 28px; scroll-margin-top: 96px; background: var(--mist); }
+.size-bar { --bar: #efeef4; margin: 0 0 28px; scroll-margin-top: 96px; background: var(--bar); }
 .size-bar.is-open {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(200px, auto);
   grid-template-areas: "head head head seg" "w1 w2 w3 save"; gap: 12px 10px; padding: 14px 18px 16px;
@@ -1279,9 +1279,9 @@ html { scroll-padding-top: 72px; }
 }
 .wheel.is-unset .wheel-item { color: #b3b0a9; }
 .wheel-unit { margin-left: 5px; font: 500 11px var(--mono); text-transform: uppercase; color: var(--mute); }
-.wheel-steps { grid-column: 2; grid-row: 1 / -1; display: grid; grid-template-rows: 1fr 1fr; border-left: 1px solid var(--mist); }
+.wheel-steps { grid-column: 2; grid-row: 1 / -1; display: grid; grid-template-rows: 1fr 1fr; border-left: 1px solid var(--bar); }
 .wheel-step { display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--mute); cursor: pointer; }
-.wheel-step + .wheel-step { border-top: 1px solid var(--mist); }
+.wheel-step + .wheel-step { border-top: 1px solid var(--bar); }
 .wheel-step svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
 .wheel-step:hover { background: var(--ink); color: #fff; }
 .wheel:focus-within { box-shadow: inset 0 0 0 1.5px var(--ink); }
