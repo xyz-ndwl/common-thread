@@ -1212,15 +1212,6 @@ html { scroll-padding-top: 72px; }
   .fit .fit-layout.fit-two { grid-template-columns: 1fr; }
   .fit .fit-two .fit-stage { max-width: 520px; justify-self: center; }
 }
-.fit-you { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; margin-bottom: 16px; background: #efeef4; }
-.fy-label { font: 500 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); }
-.fy-value { font-size: 13px; font-weight: 700; flex: 1; min-width: 0; }
-.fit-you.is-empty .fy-value { color: var(--mute); font-weight: 400; }
-.fy-btn {
-  height: 30px; padding: 0 14px; border: 1px solid var(--ink); background: transparent; cursor: pointer;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
-}
-.fy-btn:hover, .fit-you.is-empty .fy-btn { background: var(--ink); color: #fff; }
 .fit-two .look-thumbs img { aspect-ratio: auto; height: 46px; }
 .fit-two .fit-title br { display: none; }
 .fit-two .fit-title { font-size: clamp(22px, 2.2vw, 30px); margin-bottom: 12px; }
